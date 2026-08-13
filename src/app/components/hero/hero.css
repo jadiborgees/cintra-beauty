@@ -26,15 +26,13 @@
 
   z-index: 0;
 
-  background-image:
-    url('/perfumes-hero.png');
+  background-image: url('/perfumes-hero.png');
 
   background-repeat: no-repeat;
 
   background-size: 100% auto;
 
-  background-position:
-    center bottom;
+  background-position: center bottom;
 }
 
 
@@ -91,7 +89,22 @@
 .hero__marca {
   margin-bottom: 7px;
 
-  color: #c9a227;
+  background:
+    linear-gradient(
+      90deg,
+      #8a6515 0%,
+      #b98b22 22%,
+      #e2c666 50%,
+      #b98b22 78%,
+      #8a6515 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
 
   font-size: 0.60rem;
   font-weight: 600;
@@ -180,7 +193,24 @@
 
   margin-top: 3px;
 
-  color: #c9a227;
+  background:
+    linear-gradient(
+      135deg,
+      #765313 0%,
+      #a87919 18%,
+      #d4ad3b 38%,
+      #f0dc8b 50%,
+      #d4ad3b 62%,
+      #a87919 82%,
+      #765313 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
 }
 
 
@@ -193,8 +223,7 @@
 
   margin: 12px auto 0;
 
-  color:
-    rgba(255, 255, 255, 0.70);
+  color: rgba(255, 255, 255, 0.70);
 
   font-size: 0.82rem;
 
@@ -247,22 +276,50 @@
    CATÁLOGO
 ======================================== */
 
-.hero__botao--catalogo {
-  color: #d4ad3b;
+/* ========================================
+   CATÁLOGO - BOTÃO DOURADO
+======================================== */
 
-  border:
-    1px solid #a77d20;
+.hero__botao--catalogo {
+  color: #080808;
+
+  border: 1px solid #d4ad3b;
 
   background:
-    rgba(0, 0, 0, 0.12);
+    linear-gradient(
+      135deg,
+      #9b7018 0%,
+      #c99a28 25%,
+      #e0bd55 50%,
+      #c99a28 75%,
+      #9b7018 100%
+    );
+
+  box-shadow:
+    0 4px 18px rgba(201, 154, 40, 0.18);
+}
+
+.hero__botao--catalogo i {
+  color: #080808;
 }
 
 .hero__botao--catalogo:hover {
-  color: #050505;
+  color: #000;
 
-  border-color: #d4ad3b;
+  border-color: #e5c45e;
 
-  background: #d4ad3b;
+  background:
+    linear-gradient(
+      135deg,
+      #b38320 0%,
+      #d4ad3b 25%,
+      #f0d878 50%,
+      #d4ad3b 75%,
+      #b38320 100%
+    );
+
+  box-shadow:
+    0 6px 22px rgba(212, 173, 59, 0.28);
 
   transform: translateY(-1px);
 }
@@ -275,11 +332,9 @@
 .hero__botao--whatsapp {
   color: #fff;
 
-  border:
-    1px solid rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.48);
 
-  background:
-    rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.12);
 }
 
 .hero__botao--whatsapp:hover {
@@ -309,9 +364,7 @@
 
   .hero__imagem {
     background-size: 100% auto;
-
-    background-position:
-      center bottom;
+    background-position: center bottom;
   }
 
 }
@@ -324,13 +377,13 @@
 @media (max-width: 768px) {
 
   .hero {
-    min-height: 640px;
+    min-height: 620px;
   }
 
   .hero__content {
     width: min(100% - 30px, 580px);
 
-    padding-top: 30px;
+    padding-top: 28px;
   }
 
   .hero__marca {
@@ -355,11 +408,8 @@
   }
 
   .hero__imagem {
-    background-size:
-      auto 100%;
-
-    background-position:
-      center bottom;
+    background-size: auto 92%;
+    background-position: center bottom;
   }
 
 }
@@ -372,12 +422,11 @@
 @media (max-width: 520px) {
 
   .hero {
-    min-height: 650px;
+    min-height: 590px;
   }
 
   .hero__imagem {
-    background-size:
-      auto 100%;
+    background-size: auto 86%;
 
     background-position:
       center bottom;
@@ -387,10 +436,10 @@
     background:
       linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0.48) 0%,
-        rgba(0, 0, 0, 0.22) 36%,
-        rgba(0, 0, 0, 0.05) 56%,
-        transparent 72%
+        rgba(0, 0, 0, 0.46) 0%,
+        rgba(0, 0, 0, 0.24) 34%,
+        rgba(0, 0, 0, 0.08) 48%,
+        transparent 66%
       );
   }
 
@@ -398,7 +447,7 @@
     width: 100%;
 
     padding:
-      28px 16px
+      24px 18px
       0;
   }
 
@@ -408,9 +457,9 @@
   .hero__marca {
     margin-bottom: 7px;
 
-    font-size: 0.63rem;
+    font-size: 0.60rem;
 
-    letter-spacing: 0.19em;
+    letter-spacing: 0.18em;
   }
 
 
@@ -423,7 +472,7 @@
   }
 
   .hero__detalhe span {
-    width: 34px;
+    width: 32px;
   }
 
   .hero__detalhe i {
@@ -435,31 +484,31 @@
   /* TÍTULO */
 
   .hero__titulo {
-    max-width: 390px;
+    max-width: 355px;
 
     font-size:
-      clamp(2.45rem, 11vw, 3rem);
+      clamp(2.35rem, 10.5vw, 2.85rem);
 
     line-height: 0.98;
 
-    letter-spacing: -0.035em;
+    letter-spacing: -0.04em;
   }
 
   .hero__titulo span {
-    margin-top: 4px;
+    margin-top: 3px;
   }
 
 
   /* DESCRIÇÃO */
 
   .hero__descricao {
-    max-width: 310px;
+    max-width: 300px;
 
-    margin-top: 11px;
+    margin-top: 10px;
 
-    font-size: 0.76rem;
+    font-size: 0.74rem;
 
-    line-height: 1.45;
+    line-height: 1.4;
   }
 
 
@@ -472,20 +521,20 @@
     justify-content: center;
     align-items: center;
 
-    gap: 7px;
+    gap: 8px;
 
-    margin-top: 14px;
+    margin-top: 16px;
   }
 
   .hero__botao {
-    min-width: 108px;
-    min-height: 35px;
+    min-width: 112px;
+    min-height: 36px;
 
     flex: none;
 
-    padding: 0 11px;
+    padding: 0 12px;
 
-    font-size: 0.64rem;
+    font-size: 0.65rem;
   }
 
 }
@@ -498,40 +547,44 @@
 @media (max-width: 370px) {
 
   .hero {
-    min-height: 620px;
+    min-height: 560px;
+  }
+
+  .hero__imagem {
+    background-size: auto 84%;
   }
 
   .hero__content {
     padding:
-      25px 12px
+      22px 12px
       0;
   }
 
   .hero__marca {
-    font-size: 0.57rem;
+    font-size: 0.56rem;
   }
 
   .hero__titulo {
-    max-width: 320px;
+    max-width: 315px;
 
-    font-size: 2.25rem;
+    font-size: 2.2rem;
   }
 
   .hero__descricao {
     max-width: 270px;
 
-    font-size: 0.70rem;
+    font-size: 0.69rem;
   }
 
   .hero__actions {
     gap: 6px;
 
-    margin-top: 12px;
+    margin-top: 14px;
   }
 
   .hero__botao {
     min-width: 100px;
-    min-height: 33px;
+    min-height: 34px;
 
     padding: 0 9px;
 

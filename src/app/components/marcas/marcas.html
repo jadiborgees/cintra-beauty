@@ -1,7 +1,10 @@
 <section id="marcas" class="marcas">
+
   <div class="container">
 
+    <!-- CABEÇALHO -->
     <div class="marcas__cabecalho">
+
       <span class="marcas__subtitulo">
         Seleção premium
       </span>
@@ -9,15 +12,20 @@
       <h2 class="titulo-secao">
         Grandes marcas
       </h2>
+
     </div>
 
   </div>
 
+
+  <!-- CARROSSEL -->
   <div class="marcas__carrossel">
 
     <div class="marcas__faixa">
 
+      <!-- PRIMEIRA LISTA -->
       @for (marca of marcas; track $index) {
+
         <div class="marca">
 
           <img
@@ -31,10 +39,13 @@
           </span>
 
         </div>
+
       }
 
-      <!-- REPETIÇÃO PARA O LOOP INFINITO -->
+
+      <!-- REPETIÇÃO PARA LOOP INFINITO -->
       @for (marca of marcas; track $index) {
+
         <div class="marca">
 
           <img
@@ -48,9 +59,11 @@
           </span>
 
         </div>
+
       }
 
     </div>
 
   </div>
+
 </section>

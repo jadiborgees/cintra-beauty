@@ -1,3 +1,7 @@
+/* ========================================
+   SEÇÃO MARCAS
+======================================== */
+
 .marcas {
   padding: 42px 0 70px;
 
@@ -5,6 +9,7 @@
 
   background: var(--cor-preto);
 }
+
 
 /* ========================================
    CABEÇALHO
@@ -16,30 +21,55 @@
   text-align: center;
 }
 
+
+/* SUBTÍTULO - OURO METÁLICO */
+
 .marcas__subtitulo {
-  display: block;
+  display: inline-block;
 
   margin-bottom: 8px;
 
-  color: #d4af37;
+  background: linear-gradient(
+    90deg,
+    #8a6515 0%,
+    #b98b22 22%,
+    #e2c666 50%,
+    #b98b22 78%,
+    #8a6515 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 
   font-size: 0.7rem;
   font-weight: 700;
 
   letter-spacing: 0.2em;
-  text-transform: uppercase;
 
-  opacity: 1;
+  text-transform: uppercase;
 }
+
+
+/* TÍTULO */
 
 .marcas__cabecalho h2 {
   margin: 0;
 
   color: var(--cor-branco);
 
+  font-family: Georgia, 'Times New Roman', serif;
+
   font-size: 1.9rem;
+  font-weight: 400;
+
   line-height: 1.05;
+
+  letter-spacing: 0.01em;
 }
+
 
 /* ========================================
    CARROSSEL
@@ -58,6 +88,7 @@
 
   touch-action: pan-y;
 }
+
 
 /* ========================================
    GRADIENTE NAS LATERAIS
@@ -82,24 +113,23 @@
 .marcas__carrossel::before {
   left: 0;
 
-  background:
-    linear-gradient(
-      90deg,
-      var(--cor-preto) 0%,
-      transparent 100%
-    );
+  background: linear-gradient(
+    90deg,
+    var(--cor-preto) 0%,
+    transparent 100%
+  );
 }
 
 .marcas__carrossel::after {
   right: 0;
 
-  background:
-    linear-gradient(
-      -90deg,
-      var(--cor-preto) 0%,
-      transparent 100%
-    );
+  background: linear-gradient(
+    -90deg,
+    var(--cor-preto) 0%,
+    transparent 100%
+  );
 }
+
 
 /* ========================================
    FAIXA ANIMADA
@@ -121,6 +151,7 @@
 
   user-select: none;
 }
+
 
 /* ========================================
    CARD DA MARCA
@@ -154,6 +185,7 @@
   user-select: none;
 }
 
+
 /* ========================================
    LOGO DA MARCA
 ======================================== */
@@ -176,7 +208,8 @@
   -webkit-user-drag: none;
 }
 
-/* Algumas logos são mais horizontais */
+
+/* LOGOS MAIS HORIZONTAIS */
 
 .marca:nth-child(3) .marca__logo,
 .marca:nth-child(4) .marca__logo,
@@ -185,6 +218,7 @@
 .marca:nth-child(8) .marca__logo {
   max-width: 120px;
 }
+
 
 /* ========================================
    NOME DA MARCA
@@ -217,11 +251,13 @@
   user-select: none;
 }
 
+
 /* ========================================
    ANIMAÇÃO
 ======================================== */
 
 @keyframes deslizar-marcas {
+
   from {
     transform: translateX(0);
   }
@@ -231,7 +267,9 @@
       calc(-50% - 8px)
     );
   }
+
 }
+
 
 /* ========================================
    NOTEBOOK
@@ -270,7 +308,9 @@
   .marca__nome {
     font-size: 0.65rem;
   }
+
 }
+
 
 /* ========================================
    TABLET
@@ -278,10 +318,34 @@
 
 @media (max-width: 768px) {
 
+  .marcas {
+    padding: 38px 0 48px;
+  }
+
+  .marcas__cabecalho {
+    margin-bottom: 21px;
+  }
+
+  .marcas__subtitulo {
+    font-size: 0.62rem;
+
+    letter-spacing: 0.19em;
+  }
+
+  .marcas__cabecalho h2 {
+    font-size: 1.6rem;
+  }
+
+
+  /* GRADIENTES */
+
   .marcas__carrossel::before,
   .marcas__carrossel::after {
     width: 50px;
   }
+
+
+  /* CARDS */
 
   .marca {
     width: 155px;
@@ -290,17 +354,13 @@
 
     padding: 12px 16px;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
     gap: 8px;
   }
 
   .marca__logo {
     width: auto;
     height: 48px;
+
     max-width: 115px;
 
     object-fit: contain;
@@ -313,7 +373,9 @@
 
     color: rgba(255, 255, 255, 0.75);
   }
+
 }
+
 
 /* ========================================
    MOBILE
@@ -322,28 +384,39 @@
 @media (max-width: 520px) {
 
   .marcas {
-    padding: 36px 0 34px;
+    padding: 32px 0 36px;
   }
+
+
+  /* CABEÇALHO */
 
   .marcas__cabecalho {
     margin-bottom: 18px;
   }
 
   .marcas__subtitulo {
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 
-    font-size: 0.5rem;
+    font-size: 0.58rem;
+
+    letter-spacing: 0.18em;
   }
 
   .marcas__cabecalho h2 {
-    font-size: 1.35rem;
+    font-size: 1.45rem;
   }
+
+
+  /* FAIXA */
 
   .marcas__faixa {
     gap: 10px;
 
     animation-duration: 20s;
   }
+
+
+  /* CARD */
 
   .marca {
     width: 145px;
@@ -355,10 +428,20 @@
     padding: 7px 12px;
   }
 
+
+  /* LOGO */
+
   .marca__logo {
+    width: auto;
+
     max-width: 82px;
     height: 37px;
+
+    object-fit: contain;
   }
+
+
+  /* NOME */
 
   .marca__nome {
     font-size: 0.57rem;
@@ -366,8 +449,48 @@
     letter-spacing: 0.03em;
   }
 
+
+  /* GRADIENTE LATERAL */
+
   .marcas__carrossel::before,
   .marcas__carrossel::after {
     width: 28px;
   }
+
+}
+
+
+/* ========================================
+   MOBILE PEQUENO
+======================================== */
+
+@media (max-width: 370px) {
+
+  .marcas {
+    padding: 28px 0 32px;
+  }
+
+  .marcas__subtitulo {
+    font-size: 0.54rem;
+  }
+
+  .marcas__cabecalho h2 {
+    font-size: 1.32rem;
+  }
+
+  .marca {
+    width: 135px;
+    min-width: 135px;
+    height: 80px;
+  }
+
+  .marca__logo {
+    max-width: 76px;
+    height: 34px;
+  }
+
+  .marca__nome {
+    font-size: 0.54rem;
+  }
+
 }
