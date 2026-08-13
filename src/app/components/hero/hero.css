@@ -1,33 +1,42 @@
+/* ========================================
+   HERO
+======================================== */
+
 .hero {
   position: relative;
 
-  min-height: 570px;
-
-  display: flex;
-  align-items: center;
+  width: 100%;
+  min-height: 650px;
 
   overflow: hidden;
 
-  background-color: #000;
+  background: #050505;
+
+  color: #fff;
+}
+
+
+/* ========================================
+   IMAGEM DE FUNDO
+======================================== */
+
+.hero__imagem {
+  position: absolute;
+  inset: 0;
+
+  z-index: 0;
 
   background-image:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.88) 0%,
-      rgba(0, 0, 0, 0.55) 35%,
-      rgba(0, 0, 0, 0.08) 65%,
-      rgba(0, 0, 0, 0) 100%
-    ),
-    url('/hero-perfume (2).png');
+    url('/perfumes-hero.png');
 
   background-repeat: no-repeat;
 
-  /* DIMINUI A IMAGEM SEM ALTERAR A PROPORÇÃO */
-  background-size: 90% auto;
+  background-size: 100% auto;
 
-  /* JOGA A IMAGEM PARA A DIREITA */
-  background-position: right center;
+  background-position:
+    center bottom;
 }
+
 
 /* ========================================
    OVERLAY
@@ -37,12 +46,20 @@
   position: absolute;
   inset: 0;
 
+  z-index: 1;
+
+  pointer-events: none;
+
   background:
-    radial-gradient(circle at 70% 50%,
-      transparent 0%,
-      rgba(0, 0, 0, 0.1) 50%,
-      rgba(0, 0, 0, 0.35) 100%);
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.24) 0%,
+      rgba(0, 0, 0, 0.10) 32%,
+      rgba(0, 0, 0, 0.02) 58%,
+      transparent 78%
+    );
 }
+
 
 /* ========================================
    CONTEÚDO
@@ -52,218 +69,253 @@
   position: relative;
 
   z-index: 2;
+
+  width: min(100% - 40px, 700px);
+
+  margin-inline: auto;
+
+  padding-top: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
 }
 
-/* ========================================
-   BLOCO DE TEXTO
-======================================== */
-
-.hero__text {
-  max-width: 760px;
-
-  color: var(--cor-branco);
-}
 
 /* ========================================
-   TEXTO SUPERIOR
+   MARCA
 ======================================== */
 
-.hero__eyebrow {
-  display: block;
+.hero__marca {
+  margin-bottom: 7px;
 
-  margin-bottom: 16px;
+  color: #c9a227;
 
-  color: var(--cor-dourado);
-
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.60rem;
+  font-weight: 600;
 
   letter-spacing: 0.22em;
 
   text-transform: uppercase;
 }
 
+
+/* ========================================
+   DETALHE
+======================================== */
+
+.hero__detalhe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-bottom: 11px;
+}
+
+.hero__detalhe span {
+  width: 38px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #b98b22
+    );
+}
+
+.hero__detalhe span:last-child {
+  background:
+    linear-gradient(
+      90deg,
+      #b98b22,
+      transparent
+    );
+}
+
+.hero__detalhe i {
+  width: 6px;
+  height: 6px;
+
+  display: block;
+
+  border: 1px solid #c9a227;
+
+  transform: rotate(45deg);
+}
+
+
 /* ========================================
    TÍTULO
 ======================================== */
 
-.hero h1 {
-  max-width: 760px;
+.hero__titulo {
+  max-width: 620px;
 
-  margin-bottom: 20px;
+  margin: 0;
+
+  color: #fff;
 
   font-family:
     Georgia,
     'Times New Roman',
     serif;
 
-  font-size: clamp(3rem, 5vw, 5rem);
+  font-size:
+    clamp(2.45rem, 3.4vw, 3.7rem);
+
   font-weight: 400;
 
-  line-height: 0.95;
+  line-height: 0.98;
 
-  text-transform: uppercase;
+  letter-spacing: -0.035em;
 }
 
-/* ========================================
-   OURO METÁLICO
-======================================== */
-
-.hero h1 span {
+.hero__titulo span {
   display: block;
 
-  margin-top: 10px;
+  margin-top: 3px;
 
-  background:
-    linear-gradient(135deg,
-      var(--ouro-escuro) 0%,
-      var(--ouro-medio) 25%,
-      var(--ouro-claro) 50%,
-      var(--ouro-medio) 75%,
-      var(--ouro-escuro) 100%);
-
-  -webkit-background-clip: text;
-  background-clip: text;
-
-  -webkit-text-fill-color: transparent;
-
-  color: transparent;
+  color: #c9a227;
 }
+
 
 /* ========================================
    DESCRIÇÃO
 ======================================== */
 
-.hero__descricao,
-.hero p {
-  max-width: 480px;
+.hero__descricao {
+  max-width: 410px;
 
-  margin-bottom: 30px;
+  margin: 12px auto 0;
 
   color:
-    rgba(255, 255, 255, 0.82);
+    rgba(255, 255, 255, 0.70);
 
-  font-size: 1rem;
+  font-size: 0.82rem;
 
-  line-height: 1.7;
+  line-height: 1.45;
 }
 
+
 /* ========================================
-   AÇÕES
+   BOTÕES
 ======================================== */
 
 .hero__actions {
   display: flex;
-  align-items: center;
-
-  gap: 12px;
-}
-
-/* ========================================
-   BOTÃO CATÁLOGO
-======================================== */
-
-.hero__catalogo {
-  min-width: 155px;
-  min-height: 44px;
-
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 
   gap: 10px;
 
-  padding: 0.8rem 1.4rem;
-
-  background-color: #c9a227;
-  color: #0b0b0b;
-
-  border: 1px solid #c9a227;
-  border-radius: var(--raio-pequeno);
-
-  font-size: 0.85rem;
-  font-weight: 700;
-
-  text-transform: uppercase;
-
-  opacity: 1;
+  margin-top: 15px;
 }
 
-.hero__catalogo,
-.hero__catalogo:visited {
-  background-color: #c9a227;
-  color: #0b0b0b;
-}
+.hero__botao {
+  min-width: 136px;
+  min-height: 38px;
 
-.hero__catalogo:hover {
-  background-color: #e8cc6a;
-  border-color: #e8cc6a;
+  padding: 0 16px;
 
-  color: #0b0b0b;
-}
-
-/* CONTEÚDO DO BOTÃO */
-
-.hero__botao-conteudo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   gap: 7px;
 
-  color: inherit;
+  border-radius: 999px;
+
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
 }
 
-.hero__botao-conteudo span,
-.hero__botao-conteudo i {
-  color: inherit;
+
+/* ========================================
+   CATÁLOGO
+======================================== */
+
+.hero__botao--catalogo {
+  color: #d4ad3b;
+
+  border:
+    1px solid #a77d20;
+
+  background:
+    rgba(0, 0, 0, 0.12);
 }
 
-/* SETA */
+.hero__botao--catalogo:hover {
+  color: #050505;
 
-.hero__botao-seta {
-  display: none;
+  border-color: #d4ad3b;
 
-  color: inherit;
+  background: #d4ad3b;
+
+  transform: translateY(-1px);
 }
+
 
 /* ========================================
    WHATSAPP
 ======================================== */
 
-.hero__whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
+.hero__botao--whatsapp {
+  color: #fff;
 
   border:
-    1px solid rgba(255, 255, 255, 0.7);
-
-  color:
-    var(--cor-branco);
+    1px solid rgba(255, 255, 255, 0.48);
 
   background:
-    transparent;
+    rgba(0, 0, 0, 0.12);
 }
 
-.hero__whatsapp:hover {
-  color:
-    var(--cor-preto);
+.hero__botao--whatsapp:hover {
+  color: #050505;
 
-  background:
-    var(--cor-branco);
+  background: #fff;
+
+  border-color: #fff;
+
+  transform: translateY(-1px);
 }
+
 
 /* ========================================
-   BENEFÍCIOS
-   ESCONDIDOS NO DESKTOP
+   NOTEBOOK
 ======================================== */
 
-.hero__beneficios {
-  display: none;
+@media (max-width: 1200px) {
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero__content {
+    padding-top: 28px;
+  }
+
+  .hero__imagem {
+    background-size: 100% auto;
+
+    background-position:
+      center bottom;
+  }
+
 }
+
 
 /* ========================================
    TABLET
@@ -272,392 +324,218 @@
 @media (max-width: 768px) {
 
   .hero {
-    min-height: 600px;
-
-    background-position:
-      63% center;
+    min-height: 640px;
   }
 
-  .hero::before {
-    content: '';
+  .hero__content {
+    width: min(100% - 30px, 580px);
 
-    position: absolute;
-    inset: 0;
-
-    background:
-      rgba(0, 0, 0, 0.32);
+    padding-top: 30px;
   }
 
-  .hero__text {
-    max-width: 100%;
+  .hero__marca {
+    font-size: 0.56rem;
   }
 
-  .hero h1 {
-    max-width: 100%;
+  .hero__detalhe {
+    margin-bottom: 10px;
+  }
+
+  .hero__titulo {
+    max-width: 520px;
 
     font-size:
-      clamp(2.5rem, 9vw, 3.8rem);
+      clamp(2.3rem, 7vw, 3.15rem);
   }
 
-  .hero__descricao,
-  .hero p {
-    max-width: 420px;
+  .hero__descricao {
+    max-width: 350px;
+
+    font-size: 0.78rem;
   }
 
-  .hero__actions {
-    max-width: 300px;
+  .hero__imagem {
+    background-size:
+      auto 100%;
 
-    align-items: stretch;
-    flex-direction: column;
+    background-position:
+      center bottom;
   }
 
-  .hero__actions .botao {
-    width: 100%;
-
-    text-align: center;
-  }
 }
 
+
 /* ========================================
-   CELULAR
+   MOBILE
 ======================================== */
 
 @media (max-width: 520px) {
 
   .hero {
-    min-height: 560px;
-
-    align-items: flex-end;
-
-    padding-top: 24px;
-    padding-bottom: 32px;
-
-    background-size: auto 100%;
-    background-position: 67% center;
+    min-height: 650px;
   }
 
-  /* ========================================
-     CAMADA ESCURA MOBILE
-  ======================================== */
+  .hero__imagem {
+    background-size:
+      auto 100%;
 
-  .hero::before {
-    content: '';
-
-    position: absolute;
-    inset: 0;
-
-    z-index: 1;
-
-    background:
-      linear-gradient(180deg,
-        rgba(0, 0, 0, 0.12) 0%,
-        rgba(0, 0, 0, 0.24) 32%,
-        rgba(0, 0, 0, 0.68) 72%,
-        rgba(0, 0, 0, 0.92) 100%);
+    background-position:
+      center bottom;
   }
 
   .hero__overlay {
-    z-index: 1;
-
     background:
-      radial-gradient(circle at 65% 28%,
-        transparent 0%,
-        rgba(0, 0, 0, 0.05) 40%,
-        rgba(0, 0, 0, 0.28) 100%);
+      linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.48) 0%,
+        rgba(0, 0, 0, 0.22) 36%,
+        rgba(0, 0, 0, 0.05) 56%,
+        transparent 72%
+      );
   }
 
-  /* ========================================
-     CONTEÚDO MOBILE
-  ======================================== */
-
-  .hero .hero__content {
+  .hero__content {
     width: 100%;
-    max-width: none;
-
-    margin: 0;
-
-    padding-left: 14px;
-    padding-right: 14px;
-
-    box-sizing: border-box;
-  }
-
-  .hero__text {
-    width: 100%;
-    max-width: 100%;
-
-    margin: 0;
-    padding: 0;
-  }
-
-  /* ========================================
-     PERFUMES IMPORTADOS
-  ======================================== */
-
-  .hero__eyebrow {
-    position: relative;
-
-    margin-bottom: 18px;
-
-    font-size: 0.62rem;
-    font-weight: 700;
-
-    letter-spacing: 0.16em;
-  }
-
-  .hero__eyebrow::after {
-    content: '';
-
-    position: absolute;
-
-    left: 0;
-    bottom: -8px;
-
-    width: 30px;
-    height: 1px;
-
-    background:
-      var(--cor-dourado);
-  }
-
-  /* ========================================
-     TÍTULO MOBILE
-  ======================================== */
-
-  .hero h1 {
-    max-width: 330px;
-
-    margin-bottom: 18px;
-
-    font-size: 2.45rem;
-
-    line-height: 0.98;
-  }
-
-  .hero h1 span {
-    position: relative;
-
-    margin-top: 5px;
-
-    background:
-      linear-gradient(90deg,
-        #8f6b16 0%,
-        #c49a2c 20%,
-        #f3dfa0 48%,
-        #c49a2c 72%,
-        #8f6b16 100%);
-
-    -webkit-background-clip: text;
-    background-clip: text;
-
-    -webkit-text-fill-color: transparent;
-
-    color: transparent;
-  }
-
-  /* ========================================
-     DESCRIÇÃO MOBILE
-  ======================================== */
-
-  .hero__descricao,
-  .hero p {
-    max-width: 330px;
-
-    margin-bottom: 18px;
-
-    color:
-      rgba(255, 255, 255, 0.92);
-
-    font-size: 0.82rem;
-
-    line-height: 1.55;
-  }
-
-  /* ========================================
-     BOTÕES MOBILE
-  ======================================== */
-
-  .hero__actions {
-    width: 100%;
-    max-width: 330px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-
-    gap: 9px;
-  }
-
-  .hero__actions .botao {
-    width: 100%;
-
-    min-height: 45px;
 
     padding:
-      0 14px;
-
-    font-size: 0.7rem;
-    font-weight: 700;
-
-    text-align: center;
-
-    text-transform: uppercase;
+      28px 16px
+      0;
   }
 
-  /* CATÁLOGO */
 
-  .hero__catalogo {
-    position: relative;
+  /* MARCA */
 
-    width: 100%;
-    min-height: 45px;
+  .hero__marca {
+    margin-bottom: 7px;
+
+    font-size: 0.63rem;
+
+    letter-spacing: 0.19em;
+  }
+
+
+  /* DETALHE */
+
+  .hero__detalhe {
+    gap: 7px;
+
+    margin-bottom: 11px;
+  }
+
+  .hero__detalhe span {
+    width: 34px;
+  }
+
+  .hero__detalhe i {
+    width: 5px;
+    height: 5px;
+  }
+
+
+  /* TÍTULO */
+
+  .hero__titulo {
+    max-width: 390px;
+
+    font-size:
+      clamp(2.45rem, 11vw, 3rem);
+
+    line-height: 0.98;
+
+    letter-spacing: -0.035em;
+  }
+
+  .hero__titulo span {
+    margin-top: 4px;
+  }
+
+
+  /* DESCRIÇÃO */
+
+  .hero__descricao {
+    max-width: 310px;
+
+    margin-top: 11px;
+
+    font-size: 0.76rem;
+
+    line-height: 1.45;
+  }
+
+
+  /* BOTÕES */
+
+  .hero__actions {
+    width: auto;
 
     display: flex;
-    align-items: center;
     justify-content: center;
-
-    padding: 0 42px;
-
-    background-color: #c9a227;
-    color: #0b0b0b;
-
-    border: 1px solid #c9a227;
-
-    opacity: 1;
-  }
-
-  .hero__botao-conteudo {
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
 
-    gap: 8px;
+    gap: 7px;
 
-    margin: 0 auto;
+    margin-top: 14px;
   }
 
-  .hero__botao-seta {
-    position: absolute;
+  .hero__botao {
+    min-width: 108px;
+    min-height: 35px;
 
-    right: 14px;
-    top: 50%;
+    flex: none;
 
-    display: inline-block;
+    padding: 0 11px;
 
-    transform: translateY(-50%);
-
-    color: #0b0b0b;
-
-    font-size: 0.7rem;
+    font-size: 0.64rem;
   }
 
-  /* WHATSAPP */
-
-  .hero__whatsapp {
-    background:
-      rgba(0, 0, 0, 0.35);
-
-    border:
-      1px solid rgba(255, 255, 255, 0.65);
-
-    color:
-      var(--cor-branco);
-  }
-
-  /* ========================================
-     BENEFÍCIOS MOBILE
-  ======================================== */
-
-  .hero__beneficios {
-  width: 100%;
-
-  margin-top: 22px;
-  padding-top: 14px;
-
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-
-  align-items: stretch;
-
-  border-top: 1px solid rgba(255,255,255,.15);
 }
 
-.hero__beneficio {
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  text-align: center;
-
-  padding: 0 6px;
-}
-
-.hero__beneficio:not(:last-child) {
-  border-right: 1px solid rgba(255,255,255,.08);
-}
-
-.hero__beneficio-icone,
-.hero__beneficio i {
-  color: var(--cor-dourado);
-
-  font-size: 1.15rem;
-
-  margin-bottom: 8px;
-}
-
-.hero__beneficio-texto {
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-
-  gap: 2px;
-}
-
-.hero__beneficio-texto strong {
-  color: var(--cor-branco);
-
-  font-size: .50rem;
-  font-weight: 700;
-
-  line-height: 1.2;
-
-  text-transform: uppercase;
-}
-
-.hero__beneficio-texto span {
-  color: rgba(255,255,255,.72);
-
-  font-size: .36rem;
-
-  line-height: 1.2;
-
-  text-transform: uppercase;
-}
-}
 
 /* ========================================
-   CELULAR PEQUENO
+   MOBILE PEQUENO
 ======================================== */
 
-@media (max-width: 380px) {
+@media (max-width: 370px) {
 
-.hero__beneficio {
-  padding: 0 2px;
-}
+  .hero {
+    min-height: 620px;
+  }
 
-.hero__beneficio-icone,
-.hero__beneficio i {
-  font-size: .95rem;
-}
+  .hero__content {
+    padding:
+      25px 12px
+      0;
+  }
 
-.hero__beneficio-texto strong {
-  font-size: .42rem;
-}
+  .hero__marca {
+    font-size: 0.57rem;
+  }
 
-.hero__beneficio-texto span {
-  font-size: .31rem;
-}
+  .hero__titulo {
+    max-width: 320px;
+
+    font-size: 2.25rem;
+  }
+
+  .hero__descricao {
+    max-width: 270px;
+
+    font-size: 0.70rem;
+  }
+
+  .hero__actions {
+    gap: 6px;
+
+    margin-top: 12px;
+  }
+
+  .hero__botao {
+    min-width: 100px;
+    min-height: 33px;
+
+    padding: 0 9px;
+
+    font-size: 0.60rem;
+  }
+
 }
