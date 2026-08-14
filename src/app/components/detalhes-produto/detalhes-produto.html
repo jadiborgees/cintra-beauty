@@ -90,18 +90,22 @@
         }}
       </p>
 
+
       <!-- QUANTIDADE -->
       <div class="detalhes__quantidade-area">
 
         <div>
+
           <span class="detalhes__quantidade-titulo">
             Quantidade
           </span>
 
           <span class="detalhes__estoque">
-            {{ produto.estoque }} unidades disponíveis
+            Disponível sob consulta
           </span>
+
         </div>
+
 
         <div class="detalhes__quantidade">
 
@@ -121,7 +125,6 @@
           <button
             type="button"
             aria-label="Aumentar quantidade"
-            [disabled]="quantidade() >= produto.estoque"
             (click)="aumentarQuantidade()"
           >
             <i class="bi bi-plus"></i>
@@ -131,6 +134,8 @@
 
       </div>
 
+
+      <!-- AÇÕES -->
       <div class="detalhes__acoes">
 
         <button
@@ -150,19 +155,15 @@
           ></i>
         </button>
 
+
         <button
           type="button"
           class="detalhes__adicionar"
-          [disabled]="produto.estoque <= 0"
           (click)="adicionarAoCarrinho()"
         >
           <i class="bi bi-bag"></i>
 
-          @if (produto.estoque > 0) {
-            Adicionar {{ quantidade() }} ao carrinho
-          } @else {
-            Produto indisponível
-          }
+          Adicionar {{ quantidade() }} ao carrinho
         </button>
 
       </div>
@@ -170,4 +171,5 @@
     </div>
 
   </div>
+
 }
