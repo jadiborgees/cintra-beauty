@@ -150,6 +150,90 @@ export class ProdutoService {
       familiaOlfativa: 'Floral',
       intensidade: 'Suave',
       ocasiao: 'Dia'
+    },
+
+    {
+      id: 9,
+      nome: 'Asad Bourbon',
+      slug: 'asad-bourbon',
+      marca: 'Lattafa',
+      categoria: 'Árabes',
+      genero: 'Masculino',
+      volume: '100ml',
+      preco: 0, // TODO: preço da loja (0 = "Preço sob consulta")
+      imagem: '/asad-bourbon.png',
+      descricao: 'Saída: ameixa mirabela, pimenta rosa e lavanda. Coração: cacau, noz-moscada e davana. Fundo: baunilha bourbon, âmbar e vetiver.',
+      estoque: 10,
+
+      familiaOlfativa: 'Oriental',
+      intensidade: 'Forte',
+      ocasiao: 'Noite',
+
+      novidade: true,
+      destaque: true
+    },
+
+    {
+      id: 10,
+      nome: 'Khamrah Qahwa',
+      slug: 'khamrah-qahwa',
+      marca: 'Lattafa',
+      categoria: 'Árabes',
+      genero: 'Unissex',
+      volume: '100ml',
+      preco: 0, // TODO: preço da loja (0 = "Preço sob consulta")
+      imagem: '/khamrah-qahwa.png',
+      descricao: 'Saída: canela, cardamomo e gengibre. Coração: pralinê, frutas cristalizadas e flores brancas. Fundo: café, baunilha, fava tonka, benjoim e almíscar.',
+      estoque: 10,
+
+      familiaOlfativa: 'Doce',
+      intensidade: 'Forte',
+      ocasiao: 'Noite',
+
+      novidade: true,
+      destaque: true
+    },
+
+    {
+      id: 11,
+      nome: 'Vanilla Voyage',
+      slug: 'vanilla-voyage',
+      marca: 'Maison Asrar',
+      categoria: 'Árabes',
+      genero: 'Unissex',
+      volume: '100ml',
+      preco: 0, // TODO: preço da loja (0 = "Preço sob consulta")
+      imagem: '/vanilla-voyage.png',
+      descricao: 'Saída: caramelo e manteiga. Coração: mel, fava tonka e jasmim. Fundo: baunilha, âmbar e almíscar.',
+      estoque: 10,
+
+      familiaOlfativa: 'Doce',
+      intensidade: 'Moderado',
+      ocasiao: 'Ambos',
+
+      novidade: true,
+      destaque: true
+    },
+
+    {
+      id: 12,
+      nome: 'Fakhar Rose',
+      slug: 'fakhar-rose',
+      marca: 'Lattafa',
+      categoria: 'Árabes',
+      genero: 'Feminino',
+      volume: '100ml',
+      preco: 0, // TODO: preço da loja (0 = "Preço sob consulta")
+      imagem: '/fakhar-rose.png',
+      descricao: 'Saída: frutas, lírio, romã e aldeídos. Coração: tuberosa, jasmim, gardênia, ylang-ylang, madressilva, rosa e peônia. Fundo: baunilha, almíscar branco, sândalo e ambroxan.',
+      estoque: 10,
+
+      familiaOlfativa: 'Floral',
+      intensidade: 'Moderado',
+      ocasiao: 'Dia',
+
+      novidade: true,
+      destaque: true
     }
   ]);
 

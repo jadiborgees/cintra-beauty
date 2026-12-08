@@ -1,0 +1,174 @@
+<section
+  class="banners"
+  aria-roledescription="carrossel"
+  aria-label="Destaques da loja"
+  (mouseenter)="parar()"
+  (mouseleave)="iniciar()"
+  (touchstart)="toqueInicio($event)"
+  (touchend)="toqueFim($event)"
+>
+
+  <div
+    class="banners__trilho"
+    [style.transform]="'translateX(-' + atual() * 100 + '%)'"
+  >
+
+    @for (banner of banners; track banner.tema; let i = $index) {
+
+      <article
+        class="banner"
+        [class]="'banner banner--' + banner.tema"
+        [attr.aria-hidden]="i !== atual()"
+      >
+
+        @if (banner.editorial; as ed) {
+
+          <!-- LAYOUT EDITORIAL (anúncio de revista) -->
+          <div class="ed">
+
+            <div class="ed__texto">
+              <span class="ed__marca">{{ ed.marca }}</span>
+              <h2 class="ed__nome">
+                {{ ed.nome }}
+                <em>{{ ed.sobrenome }}</em>
+              </h2>
+              <span class="ed__fio" aria-hidden="true"></span>
+              <p class="ed__notas">{{ ed.notas }}</p>
+              <p class="ed__familia">{{ ed.familia }}</p>
+              <a
+                class="ed__link"
+                [href]="banner.link"
+                [attr.tabindex]="i === atual() ? 0 : -1"
+              >
+                {{ banner.botao }}
+              </a>
+            </div>
+
+            <div class="ed__foto">
+              <img [src]="banner.imagens[0]" [alt]="ed.nome + ' ' + ed.sobrenome + ', ' + ed.marca">
+            </div>
+
+          </div>
+
+        } @else {
+
+        <div class="banner__conteudo">
+
+          <!-- TEXTO -->
+          <div class="banner__texto">
+
+            <span class="banner__chamada">
+              {{ banner.chamada }}
+            </span>
+
+            <h2 class="banner__titulo">
+              {{ banner.titulo }}
+            </h2>
+
+            <p class="banner__frase">
+              {{ banner.texto }}
+
+              @if (banner.destaque) {
+                <strong>{{ banner.destaque }}</strong>
+              }
+            </p>
+
+            @if (banner.detalhe) {
+              <small class="banner__detalhe">{{ banner.detalhe }}</small>
+            }
+
+          </div>
+
+          <!-- PRODUTOS -->
+          <div
+            class="banner__produtos"
+            [class.banner__produtos--foto]="banner.imagens.length === 1"
+          >
+
+            <span class="banner__painel" aria-hidden="true"></span>
+            <span class="banner__palco" aria-hidden="true"></span>
+
+            @for (imagem of banner.imagens; track imagem) {
+              <img
+                [src]="imagem"
+                alt=""
+                class="banner__produto"
+                loading="lazy"
+              >
+            }
+
+            @if (banner.selo; as selo) {
+              <span class="banner__selo">
+                <small>{{ selo.topo }}</small>
+                <strong>{{ selo.valor }}</strong>
+                <em>{{ selo.base }}</em>
+              </span>
+            }
+
+          </div>
+
+          <!-- BOTÃO -->
+          <a
+            class="banner__botao"
+            [href]="banner.link"
+            [attr.target]="banner.externo ? '_blank' : null"
+            [attr.rel]="banner.externo ? 'noopener noreferrer' : null"
+            [attr.tabindex]="i === atual() ? 0 : -1"
+          >
+            {{ banner.botao }}
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+
+        </div>
+
+        }
+
+      </article>
+
+    }
+
+  </div>
+
+
+  @if (banners.length > 1) {
+
+  <!-- SETAS -->
+  <button
+    type="button"
+    class="banners__seta banners__seta--esquerda"
+    aria-label="Banner anterior"
+    (click)="anterior()"
+  >
+    <i class="bi bi-chevron-left"></i>
+  </button>
+
+  <button
+    type="button"
+    class="banners__seta banners__seta--direita"
+    aria-label="Próximo banner"
+    (click)="proximo()"
+  >
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+
+  <!-- PONTINHOS -->
+  <div class="banners__pontos">
+
+    @for (banner of banners; track banner.tema; let i = $index) {
+
+      <button
+        type="button"
+        class="banners__ponto"
+        [class.banners__ponto--ativo]="i === atual()"
+        [attr.aria-label]="'Ir para o banner ' + (i + 1)"
+        (click)="irPara(i)"
+      ></button>
+
+    }
+
+  </div>
+
+  }
+
+</section>

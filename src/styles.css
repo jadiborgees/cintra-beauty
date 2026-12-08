@@ -16,6 +16,19 @@
 
   --cor-texto: #1a1a1a;
 
+  /* dourado da marca (era usado mas não estava definido) */
+  --cor-dourado: #b8913f;
+  --cor-dourado-claro: #d4af6a;
+
+  /* tons creme da vitrine */
+  --cor-creme: #f7f1e8;
+  --cor-creme-escuro: #f1e8da;
+  --cor-creme-borda: #e6dac6;
+  --cor-marrom: #2a2118;
+  --cor-marrom-suave: #8c7556;
+
+  --fonte-titulo: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
   --largura-container: 1280px;
 
   --raio-pequeno: 4px;
@@ -36,7 +49,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 130px;
 }
 
 /* ========================================
@@ -44,7 +57,9 @@ html {
 ======================================== */
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
 
   background: var(--cor-branco);
   color: var(--cor-texto);
@@ -57,7 +72,7 @@ body {
     a mesma altura para não criar
     espaço branco entre header e hero.
   */
-  padding-top: 78px;
+  padding-top: 120px; /* header 78px + barra de categorias 42px */
 }
 
 /* ========================================
@@ -117,7 +132,7 @@ ol {
 ======================================== */
 
 .titulo-secao {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--fonte-titulo);
 
   font-size: 2rem;
   font-weight: 400;
@@ -196,14 +211,130 @@ ol {
    MOBILE
 ======================================== */
 
-@media (max-width: 520px) {
+@media (max-width: 900px) {
 
   /*
-    Header mobile = 70px.
-    Mantemos o body exatamente
-    com a mesma compensação.
+    Header mobile em duas linhas
+    (logo + ícones / menu + busca) = 120px.
   */
   body {
-    padding-top: 70px;
+    padding-top: 160px;
   }
+
+  html {
+    scroll-padding-top: 170px;
+  }
+}
+
+/* ========================================
+   FONTE ELEGANTE EM TODO O SITE
+   (títulos em Playfair Display, o resto em Montserrat;
+   o logo é imagem e não muda)
+======================================== */
+
+h1, h2, h3,
+[class*='__titulo'],
+[class*='__nome'] {
+  font-family: var(--fonte-titulo);
+}
+
+.header__nav a {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+
+/* ========================================
+   ALTO CONTRASTE (botão de acessibilidade)
+======================================== */
+
+html.alto-contraste {
+  filter: contrast(1.35) saturate(1.1);
+}
+
+html.alto-contraste a,
+html.alto-contraste button {
+  text-decoration-thickness: 2px;
+}
+
+
+/* ========================================
+   ACESSIBILIDADE GERAL
+======================================== */
+
+/* texto só para leitor de tela */
+.sr-only {
+  position: absolute !important;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* atalho "Pular para o conteúdo" (aparece ao usar Tab) */
+.pular-conteudo {
+  position: fixed;
+
+  top: -60px;
+  left: 12px;
+
+  z-index: 2000;
+
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  background: var(--cor-dourado-claro);
+  color: #1b140a;
+
+  font-weight: 600;
+
+  transition: top 0.2s ease;
+}
+
+.pular-conteudo:focus {
+  top: 12px;
+}
+
+/* contorno visível ao navegar pelo teclado */
+:focus-visible {
+  outline: 2px solid var(--cor-dourado-claro);
+  outline-offset: 3px;
+}
+
+/* quem pediu "reduzir movimento" no aparelho */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Google Tradutor (EN/ES): esconde a barra do Google */
+.goog-te-banner-frame,
+.skiptranslate iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+#google_translate_element {
+  display: none;
 }

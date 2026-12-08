@@ -1,0 +1,323 @@
+.assistente__fundo {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1100;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  animation: aparecer 0.25s ease;
+}
+
+.assistente {
+  position: fixed;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 1101;
+
+  width: min(420px, 100%);
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f7f1e8;
+  color: #2a2118;
+
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+
+  animation: entrar 0.3s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+}
+
+@keyframes entrar {
+  from { transform: translateX(100%); }
+}
+
+/* TOPO */
+
+.assistente__topo {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 18px 18px;
+
+  background: #0e0c0a;
+  color: #f4ebdd;
+}
+
+.assistente__avatar {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(226, 192, 124, 0.6);
+  border-radius: 50%;
+
+  color: #e2c07c;
+
+  font-size: 1.2rem;
+}
+
+.assistente__nome {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.assistente__nome strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.assistente__nome span {
+  color: #b9ab93;
+
+  font-size: 0.75rem;
+}
+
+.assistente__fechar {
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #f4ebdd;
+}
+
+.assistente__fechar:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* CONVERSA */
+
+.assistente__conversa {
+  flex: 1;
+
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 20px 16px;
+}
+
+.assistente__balao {
+  max-width: 85%;
+
+  align-self: flex-start;
+
+  padding: 10px 14px;
+
+  border-radius: 16px 16px 16px 4px;
+
+  background: #ffffff;
+
+  font-size: 0.86rem;
+  line-height: 1.45;
+
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.assistente__balao--cliente {
+  align-self: flex-end;
+
+  border-radius: 16px 16px 4px 16px;
+
+  background: #2a2118;
+  color: #f7f1e8;
+}
+
+/* SUGESTÕES */
+
+.assistente__sugestoes {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-top: 4px;
+}
+
+.assistente__produto {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 8px 12px 8px 8px;
+
+  border: 1px solid #e6dac6;
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: inherit;
+
+  text-align: left;
+
+  transition: border-color var(--transicao), transform var(--transicao);
+}
+
+.assistente__produto:hover {
+  border-color: #b8913f;
+
+  transform: translateY(-1px);
+}
+
+.assistente__produto img {
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  padding: 4px;
+
+  border-radius: 8px;
+
+  background: #f1e8da;
+
+  object-fit: contain;
+}
+
+.assistente__produto-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.assistente__produto-info small {
+  color: #8c7556;
+
+  font-size: 0.7rem;
+}
+
+.assistente__produto-info strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.assistente__produto-info em {
+  color: #b8913f;
+
+  font-family: var(--fonte-titulo);
+  font-style: normal;
+  font-size: 0.95rem;
+}
+
+.assistente__produto > i {
+  color: #8c7556;
+}
+
+/* RODAPÉ */
+
+.assistente__rodape {
+  padding: 14px 16px 18px;
+
+  border-top: 1px solid #e6dac6;
+
+  background: #fffdf9;
+}
+
+.assistente__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.assistente__opcoes button {
+  padding: 9px 14px;
+
+  border: 1px solid #cdbb9b;
+  border-radius: 999px;
+
+  background: transparent;
+  color: #2a2118;
+
+  font-size: 0.82rem;
+
+  transition: background var(--transicao), color var(--transicao);
+}
+
+.assistente__opcoes button:hover {
+  background: #2a2118;
+  color: #f7f1e8;
+}
+
+.assistente__finais {
+  display: grid;
+
+  grid-template-columns: auto 1fr;
+
+  gap: 8px;
+}
+
+.assistente__secundario,
+.assistente__principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 11px 16px;
+
+  border-radius: 999px;
+
+  font-size: 0.84rem;
+}
+
+.assistente__secundario {
+  border: 1px solid #cdbb9b;
+
+  background: transparent;
+  color: #2a2118;
+}
+
+.assistente__principal {
+  background: #2a2118;
+  color: #f7f1e8;
+}
+
+/* CELULAR: sobe de baixo */
+
+@media (max-width: 600px) {
+
+  .assistente {
+    top: auto;
+
+    width: 100%;
+    height: 86vh;
+
+    border-radius: 20px 20px 0 0;
+
+    overflow: hidden;
+
+    animation-name: subir;
+  }
+
+  @keyframes subir {
+    from { transform: translateY(100%); }
+  }
+}

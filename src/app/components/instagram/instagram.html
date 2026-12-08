@@ -1,0 +1,37 @@
+<section class="instagram">
+
+  <div class="container instagram__conteudo">
+
+    <div class="instagram__texto">
+      <span class="instagram__subtitulo">Instagram</span>
+      <h2>Siga @elegancecintrabeauty</h2>
+      <p>Lançamentos, kits e dicas de fragrância.</p>
+    </div>
+
+    <a
+      class="instagram__fotos"
+      [href]="link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Abrir o Instagram da Elegance Cintra Beauty"
+    >
+      @for (foto of fotos; track foto) {
+        <span class="instagram__foto">
+          <img [src]="foto" alt="" loading="lazy">
+        </span>
+      }
+    </a>
+
+    <a
+      class="instagram__botao"
+      [href]="link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <i class="bi bi-instagram" aria-hidden="true"></i>
+      Seguir
+    </a>
+
+  </div>
+
+</section>

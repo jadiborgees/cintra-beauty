@@ -1,13 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <title>Elegance Cintra Beauty</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Elegance Cintra Beauty: perfumes importados e originais, decants para experimentar e atendimento por consultora no WhatsApp. Parcele em até 10x.">
+  <meta name="theme-color" content="#0d0d0d">
+
+  <!-- Compartilhamento (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Elegance Cintra Beauty">
+  <meta property="og:title" content="Elegance Cintra Beauty | Descubra o luxo em cada essência">
+  <meta property="og:description" content="Perfumes importados e originais, decants e atendimento por consultora. Parcele em até 10x.">
+  <meta property="og:image" content="/perfumes-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 <body>
   <app-root></app-root>
+
+  <!-- Idiomas (inglês / espanhol): só carrega o Google Tradutor se a pessoa escolheu -->
+  <div id="google_translate_element"></div>
+  <script>
+    (function () {
+      var m = document.cookie.match(/googtrans=\/pt\/(en|es)/);
+      if (!m) { return; }
+      document.documentElement.lang = m[1];
+      window.googleTranslateElementInit = function () {
+        new google.translate.TranslateElement(
+          { pageLanguage: 'pt', includedLanguages: 'en,es', autoDisplay: false },
+          'google_translate_element'
+        );
+      };
+      var s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      document.head.appendChild(s);
+    })();
+  </script>
+
+  <!-- VLibras: tradução do site para Libras (governo federal) -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
 </body>
 </html>

@@ -35,7 +35,7 @@
         <input
           type="search"
           name="buscaHeader"
-          placeholder="Buscar perfume..."
+          placeholder="O que você procura hoje?"
           aria-label="Buscar perfume"
           autocomplete="off"
           [value]="termoBusca()"
@@ -50,6 +50,20 @@
         >
           <i class="bi bi-search"></i>
         </button>
+
+          <span class="header__search-divisor" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="header__search-ajuda"
+            aria-label="Abrir assistente de perfumes"
+            (mousedown)="$event.preventDefault()"
+            (click)="abrirAssistente()"
+          >
+            <i class="bi bi-stars"></i>
+            <span>Ajuda</span>
+          </button>
+
 
         @if (mostrarSugestoes()) {
 
@@ -96,6 +110,7 @@
         }
 
       </form>
+
 
     </div>
 
@@ -159,6 +174,79 @@
         ></i>
 
       </button>
+
+
+      <!-- ACESSIBILIDADE -->
+      <div class="header__acessibilidade">
+
+        <button
+          type="button"
+          class="header__icon-button"
+          aria-label="Opções de acessibilidade"
+          title="Acessibilidade"
+          [attr.aria-expanded]="acessibilidadeAberta()"
+          (click)="alternarAcessibilidade()"
+        >
+          <i class="bi bi-universal-access-circle"></i>
+        </button>
+
+        @if (acessibilidadeAberta()) {
+
+          <div class="header__acess-painel" role="menu">
+
+            <p class="header__acess-titulo">Acessibilidade</p>
+
+            <div class="header__acess-linha">
+              <span>Tamanho do texto</span>
+              <div class="header__acess-texto">
+                <button type="button" aria-label="Diminuir texto" (click)="mudarTexto(-10)">A−</button>
+                <b>{{ tamanhoTexto() }}%</b>
+                <button type="button" aria-label="Aumentar texto" (click)="mudarTexto(10)">A+</button>
+              </div>
+            </div>
+
+            <div class="header__acess-linha">
+              <span>Idioma</span>
+              <div class="header__acess-idiomas notranslate" translate="no">
+                <button type="button" [class.ativo]="idioma() === 'pt'" [attr.aria-pressed]="idioma() === 'pt'" aria-label="Português" (click)="trocarIdioma('pt')">PT</button>
+                <button type="button" [class.ativo]="idioma() === 'en'" [attr.aria-pressed]="idioma() === 'en'" aria-label="English" (click)="trocarIdioma('en')">EN</button>
+                <button type="button" [class.ativo]="idioma() === 'es'" [attr.aria-pressed]="idioma() === 'es'" aria-label="Español" (click)="trocarIdioma('es')">ES</button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="header__acess-opcao"
+              [class.header__acess-opcao--ativa]="altoContraste()"
+              [attr.aria-pressed]="altoContraste()"
+              (click)="alternarContraste()"
+            >
+              <i class="bi bi-circle-half"></i>
+              Alto contraste
+            </button>
+
+            <button
+              type="button"
+              class="header__acess-opcao"
+              (click)="abrirLibras()"
+            >
+              <i class="bi bi-hand-index-thumb"></i>
+              Tradução em Libras (VLibras)
+            </button>
+
+            <button
+              type="button"
+              class="header__acess-restaurar"
+              (click)="restaurarAcessibilidade()"
+            >
+              Restaurar padrão
+            </button>
+
+          </div>
+
+        }
+
+      </div>
 
 
       <!-- FAVORITOS -->
@@ -238,6 +326,134 @@
 
 
   <!-- ====================================
+       BARRA MOBILE: MENU + BUSCA
+       (inspirada no topo do Boticário)
+  ===================================== -->
+
+  <div class="header__barra-mobile">
+
+    <div class="container header__barra-mobile-conteudo">
+
+      <button
+        type="button"
+        class="header__barra-menu"
+        [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'"
+        [attr.aria-expanded]="menuAberto()"
+        (click)="alternarMenu()"
+      >
+        <i
+          class="bi"
+          [class.bi-list]="!menuAberto()"
+          [class.bi-x-lg]="menuAberto()"
+        ></i>
+      </button>
+
+      <form
+        class="header__search header__search--barra"
+        (submit)="buscarNoCatalogo($event)"
+      >
+
+        <input
+          type="search"
+          name="buscaHeaderBarra"
+          placeholder="O que você procura hoje?"
+          aria-label="Buscar perfume"
+          autocomplete="off"
+          [value]="termoBusca()"
+          (input)="atualizarBusca($event)"
+          (focus)="abrirSugestoes()"
+          (blur)="fecharSugestoes()"
+        >
+
+        <button
+          type="submit"
+          aria-label="Pesquisar perfume"
+        >
+          <i class="bi bi-search"></i>
+        </button>
+
+          <span class="header__search-divisor" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="header__search-ajuda"
+            aria-label="Abrir assistente de perfumes"
+            (mousedown)="$event.preventDefault()"
+            (click)="abrirAssistente()"
+          >
+            <i class="bi bi-stars"></i>
+            <span>Ajuda</span>
+          </button>
+
+
+        @if (mostrarSugestoes()) {
+
+          <div class="header__sugestoes">
+
+            @for (produto of sugestoes(); track produto.id) {
+
+              <button
+                type="button"
+                class="header__sugestao"
+                (click)="selecionarSugestao(produto.nome)"
+              >
+
+                <div class="header__sugestao-imagem">
+                  <img [src]="produto.imagem" [alt]="produto.nome">
+                </div>
+
+                <div class="header__sugestao-info">
+                  <strong>{{ produto.nome }}</strong>
+                  <span>{{ produto.marca }} · {{ produto.volume }}</span>
+                </div>
+
+              </button>
+
+            }
+
+          </div>
+
+        }
+
+      </form>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- ====================================
+       BARRA DE CATEGORIAS
+  ===================================== -->
+
+  <nav class="header__categorias" aria-label="Categorias">
+
+    <div class="container header__categorias-conteudo">
+
+      <div class="header__categorias-lista" #listaCategorias>
+
+        @for (categoria of categorias; track categoria.rotulo) {
+
+          <button
+            type="button"
+            class="header__categoria"
+            (click)="abrirCategoria(categoria)"
+          >
+            {{ categoria.rotulo }}
+          </button>
+
+        }
+
+      </div>
+
+
+    </div>
+
+  </nav>
+
+
+  <!-- ====================================
        PESQUISA MOBILE ABERTA
   ===================================== -->
 
@@ -255,7 +471,7 @@
           <input
             type="search"
             name="buscaHeaderMobile"
-            placeholder="Buscar perfume..."
+            placeholder="O que você procura hoje?"
             aria-label="Buscar perfume"
             autocomplete="off"
             [value]="termoBusca()"
@@ -326,6 +542,11 @@
 
     </div>
 
+  }
+
+
+  @if (assistenteAberta()) {
+    <app-assistente (fechar)="assistenteAberta.set(false)" />
   }
 
 </header>

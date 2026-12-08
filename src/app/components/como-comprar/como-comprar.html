@@ -1,82 +1,144 @@
 <section
   id="como-comprar"
-  class="como-comprar"
+  class="como"
+  [class.como--visivel]="visivel()"
 >
+
   <div class="container">
 
-    <div class="como-comprar__cabecalho">
-      <span>
-        Simples e seguro
-      </span>
-
-      <h2 class="titulo-secao">
-        Como comprar
-      </h2>
-
-      <p>
-        Escolha seus perfumes, calcule a entrega e finalize seu pedido pelo WhatsApp.
-      </p>
+    <!-- TÍTULO -->
+    <div class="como__cabecalho">
+      <span class="como__subtitulo">Simples e seguro</span>
+      <h2 class="como__titulo">Como comprar</h2>
+      <p class="como__descricao">Do catálogo à sua casa em 4 passos</p>
     </div>
 
-    <div class="como-comprar__passos">
 
-      <article class="como-comprar__passo">
-        <span class="como-comprar__numero">01</span>
+    <!-- PASSOS -->
+    <div class="como__trilha" role="tablist" aria-label="Passos para comprar">
 
-        <div class="como-comprar__icone">
-          <i class="bi bi-bag-plus"></i>
+      <div class="como__fio" aria-hidden="true">
+        <span
+          class="como__fio-cheio"
+          [style.--progresso]="progresso() + '%'"
+        ></span>
+      </div>
+
+      @for (passo of passos; track passo.curto; let i = $index) {
+
+        <button
+          type="button"
+          role="tab"
+          class="como__passo"
+          [class.como__passo--ativo]="i === ativo()"
+          [class.como__passo--feito]="i < ativo()"
+          [style.--atraso]="i * 120 + 'ms'"
+          [attr.aria-selected]="i === ativo()"
+          (click)="escolher(i)"
+        >
+          <span class="como__circulo">
+            <i class="bi" [class]="'bi ' + passo.icone" aria-hidden="true"></i>
+          </span>
+
+          <span class="como__numero">Passo {{ i + 1 }}</span>
+          <span class="como__curto">{{ passo.curto }}</span>
+        </button>
+
+      }
+
+    </div>
+
+
+    <!-- DETALHE DO PASSO ATIVO -->
+    @for (v of [versao()]; track v) {
+
+      <div class="como__detalhe" role="tabpanel" aria-live="polite">
+
+        <span class="como__marca-agua" aria-hidden="true">0{{ ativo() + 1 }}</span>
+
+        <!-- ILUSTRAÇÃO DO PASSO -->
+        <div class="como__visual" aria-hidden="true">
+
+          @switch (ativo()) {
+
+            @case (0) {
+              <div class="vis-escolha">
+                <img src="/good-girl-carolina-herrera.png" alt="" class="vis-escolha__a">
+                <img src="/sauvage-dior.png" alt="" class="vis-escolha__b">
+                <span class="vis-escolha__mais"><i class="bi bi-bag-plus"></i></span>
+              </div>
+            }
+
+            @case (1) {
+              <div class="vis-cep">
+                <span class="vis-cep__campo"><i class="bi bi-geo-alt"></i> 01310-100<b></b></span>
+                <span class="vis-cep__opcao"><i class="bi bi-truck"></i> Entrega rápida</span>
+                <span class="vis-cep__opcao vis-cep__opcao--2"><i class="bi bi-check2-circle"></i> Endereço encontrado</span>
+              </div>
+            }
+
+            @case (2) {
+              <div class="vis-zap">
+                <span class="vis-zap__msg vis-zap__msg--eu">Olá! Quero finalizar meu pedido 🛍️</span>
+                <span class="vis-zap__msg vis-zap__msg--loja">Perfeito! Já confirmo tudo com você ✨</span>
+                <span class="vis-zap__digitando"><i></i><i></i><i></i></span>
+              </div>
+            }
+
+            @case (3) {
+              <div class="vis-presente">
+                <i class="bi bi-gift vis-presente__caixa"></i>
+                <i class="bi bi-stars vis-presente__brilho vis-presente__brilho--1"></i>
+                <i class="bi bi-stars vis-presente__brilho vis-presente__brilho--2"></i>
+                <i class="bi bi-heart-fill vis-presente__brilho vis-presente__brilho--3"></i>
+              </div>
+            }
+
+          }
+
         </div>
 
-        <h3>Escolha seus perfumes</h3>
+        <div class="como__detalhe-texto">
+          <span class="como__detalhe-numero">
+            Passo {{ ativo() + 1 }} de {{ passos.length }}
+          </span>
+          <h3>{{ passos[ativo()].titulo }}</h3>
+          <p>{{ passos[ativo()].texto }}</p>
 
-        <p>
-          Navegue pelo catálogo e adicione seus favoritos ao carrinho.
-        </p>
-      </article>
-
-      <article class="como-comprar__passo">
-        <span class="como-comprar__numero">02</span>
-
-        <div class="como-comprar__icone">
-          <i class="bi bi-truck"></i>
+          <button
+            type="button"
+            class="como__botao"
+            (click)="agir(passos[ativo()])"
+          >
+            {{ passos[ativo()].botao }}
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
         </div>
 
-        <h3>Informe seu CEP</h3>
+        @if (!manual()) {
+          <span class="como__tempo" aria-hidden="true"></span>
+        }
 
-        <p>
-          Consulte as opções disponíveis de entrega para sua região.
-        </p>
-      </article>
+      </div>
 
-      <article class="como-comprar__passo">
-        <span class="como-comprar__numero">03</span>
+    }
 
-        <div class="como-comprar__icone">
-          <i class="bi bi-whatsapp"></i>
-        </div>
+    <p class="como__dica">
+      @if (manual()) {
+        Toque nos passos para navegar
+      } @else {
+        Avança sozinho · toque num passo para escolher
+      }
+    </p>
 
-        <h3>Finalize pelo WhatsApp</h3>
 
-        <p>
-          Seu pedido será montado automaticamente e enviado para nossa equipe.
-        </p>
-      </article>
-
-      <article class="como-comprar__passo">
-        <span class="como-comprar__numero">04</span>
-
-        <div class="como-comprar__icone">
-          <i class="bi bi-box-seam"></i>
-        </div>
-
-        <h3>Receba seu pedido</h3>
-
-        <p>
-          Aguarde a entrega e aproveite sua nova fragrância.
-        </p>
-      </article>
-
+    <!-- GARANTIAS -->
+    <div class="como__garantias">
+      <span><i class="bi bi-patch-check" aria-hidden="true"></i> 100% originais</span>
+      <span><i class="bi bi-credit-card" aria-hidden="true"></i> Até 10x</span>
+      <span><i class="bi bi-shield-lock" aria-hidden="true"></i> Pagamento só após confirmar</span>
     </div>
 
   </div>
+
 </section>

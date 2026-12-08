@@ -1,9 +1,13 @@
 import {
   Component,
   computed,
+  effect,
   inject,
-  signal
+  signal,
+  untracked
 } from '@angular/core';
+
+import { NavegacaoCatalogoService } from '../../services/navegacao-catalogo';
 
 import { ProdutoService } from '../../services/produto';
 
@@ -57,6 +61,61 @@ export class Catalogo {
 
   readonly filtrosMobileAberto =
     signal(false);
+
+  /* ========================================
+     CHIPS DE GÊNERO
+  ======================================== */
+
+  readonly generos = [
+    { valor: '', rotulo: 'Todos' },
+    { valor: 'Feminino', rotulo: 'Feminino' },
+    { valor: 'Masculino', rotulo: 'Masculino' },
+    { valor: 'Unissex', rotulo: 'Unissex' },
+    { valor: 'Infantil', rotulo: 'Infantil' }
+  ];
+
+  readonly genero =
+    signal('');
+
+  /* ========================================
+     PEDIDOS DA BARRA DE CATEGORIAS DO TOPO
+  ======================================== */
+
+  private readonly navegacao =
+    inject(NavegacaoCatalogoService);
+
+  private readonly ouvirCategorias =
+    effect(() => {
+
+      const pedido =
+        this.navegacao.pedido();
+
+      if (!pedido) {
+        return;
+      }
+
+      untracked(() => {
+
+        this.genero.set(pedido.genero);
+
+        this.filtros.update(filtros => ({
+          ...filtros,
+          genero: pedido.genero,
+          destaque: pedido.destaque
+        }));
+      });
+    });
+
+  selecionarGenero(
+    valor: string
+  ): void {
+
+    this.genero.set(valor);
+
+    this.filtros.update(
+      filtros => ({ ...filtros, genero: valor })
+    );
+  }
 
   /* ========================================
      PRODUTOS FILTRADOS
@@ -199,9 +258,11 @@ export class Catalogo {
     filtros: FiltrosCatalogo
   ): void {
 
-    this.filtros.set(
-      filtros
-    );
+    /* o gênero vem dos chips, não do painel */
+    this.filtros.set({
+      ...filtros,
+      genero: this.genero()
+    });
   }
 
   /* ========================================

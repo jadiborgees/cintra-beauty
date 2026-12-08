@@ -480,3 +480,59 @@
     text-align: center;
   }
 }
+
+/* ========================================
+   MESMA FONTE DO HEADER (Montserrat)
+======================================== */
+
+:host,
+:host * {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+:host h3 {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:host .bi,
+:host [class^='bi-'],
+:host [class*=' bi-'] {
+  font-family: 'bootstrap-icons' !important;
+}
+
+/* o nome ao lado do logo continua com a fonte do logo */
+:host [class^="footer__logo-"] {
+  font-family: Georgia, "Times New Roman", serif !important;
+}
+
+/* "Navegação" igual aos outros títulos do rodapé */
+:host h4 {
+  margin-bottom: 12px !important;
+
+  color: var(--cor-dourado) !important;
+
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase;
+}
+
+
+.footer__legal {
+  display: flex;
+
+  gap: 18px;
+}
+
+.footer__legal a {
+  color: inherit;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__legal a:hover {
+  color: var(--cor-dourado-claro);
+}

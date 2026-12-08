@@ -60,20 +60,34 @@
       {{ produto().volume }}
     </p>
 
-    <strong class="card__preco">
-      {{
-        produto().preco
-          | currency:'BRL':'symbol':'1.2-2':'pt-BR'
-      }}
-    </strong>
+    @if (produto().preco > 0) {
 
-    <p class="card__parcelamento">
-      ou 10x de
-      {{
-        produto().preco / 10
-          | currency:'BRL':'symbol':'1.2-2':'pt-BR'
-      }}
-    </p>
+      <strong class="card__preco">
+        {{
+          produto().preco
+            | currency:'BRL':'symbol':'1.2-2':'pt-BR'
+        }}
+      </strong>
+
+      <p class="card__parcelamento">
+        ou 10x de
+        {{
+          produto().preco / 10
+            | currency:'BRL':'symbol':'1.2-2':'pt-BR'
+        }}
+      </p>
+
+    } @else {
+
+      <strong class="card__preco card__preco--consulta">
+        Preço sob consulta
+      </strong>
+
+      <p class="card__parcelamento">
+        Fale com a consultora
+      </p>
+
+    }
 
     <button
       type="button"

@@ -1,92 +1,124 @@
 .catalogo {
-  padding: 70px 0 80px;
+  padding: 64px 0 80px;
 
-  background: var(--cor-branco);
+  background: var(--cor-creme);
+  color: var(--cor-marrom);
 }
 
 /* ========================================
-   LAYOUT
+   TÍTULO
 ======================================== */
-
-.catalogo__layout {
-  display: grid;
-
-  grid-template-columns: 230px minmax(0, 1fr);
-
-  gap: 32px;
-}
-
-.catalogo__conteudo {
-  min-width: 0;
-}
-
-/* ========================================
-   CABEÇALHO
-======================================== */
-
-.catalogo__cabecalho {
-  margin-bottom: 32px;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-
-  gap: 24px;
-}
 
 .catalogo__titulo {
-  min-width: 0;
+  margin-bottom: 26px;
+
+  text-align: center;
 }
 
 .catalogo__subtitulo {
   display: block;
 
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 
   color: var(--cor-dourado);
 
   font-size: 0.7rem;
   font-weight: 700;
-
-  letter-spacing: 0.18em;
-
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.catalogo__quantidade {
-  margin-top: 8px;
+.catalogo__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 2.1rem;
+  font-weight: 400;
 
-  color: var(--cor-cinza);
+  color: var(--cor-marrom);
+}
+
+.catalogo__quantidade {
+  margin-top: 6px;
+
+  color: var(--cor-marrom-suave);
 
   font-size: 0.78rem;
 }
 
 /* ========================================
-   AÇÕES
+   BARRA (CHIPS + AÇÕES)
 ======================================== */
+
+.catalogo__barra {
+  margin-bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+}
+
+.catalogo__chips {
+  display: flex;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+.catalogo__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.catalogo__chip {
+  flex-shrink: 0;
+
+  padding: 8px 18px;
+
+  border: 1px solid #cdbb9b;
+  border-radius: 999px;
+
+  background: transparent;
+  color: #5a4a35;
+
+  font-size: 0.82rem;
+
+  transition: background var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+
+.catalogo__chip:hover {
+  border-color: var(--cor-marrom);
+}
+
+.catalogo__chip--ativo {
+  border-color: var(--cor-marrom);
+
+  background: var(--cor-marrom);
+  color: var(--cor-creme);
+}
 
 .catalogo__acoes {
   display: flex;
   align-items: center;
 
-  gap: 10px;
+  gap: 8px;
 
   flex-shrink: 0;
 }
 
-/* ========================================
-   ORDENAÇÃO
-======================================== */
+.catalogo__ordenacao,
+.catalogo__botao-filtros {
+  height: 40px;
 
-.catalogo__ordenacao {
-  min-width: 210px;
+  padding: 0 16px;
 
-  padding: 11px 14px;
+  border: 1px solid #cdbb9b;
+  border-radius: 999px;
 
-  border: 1px solid var(--cor-cinza-claro);
-
-  background: var(--cor-branco);
-  color: var(--cor-texto);
+  background: #fffdf9;
+  color: var(--cor-marrom);
 
   font-size: 0.8rem;
 
@@ -94,19 +126,38 @@
 
   cursor: pointer;
 
-  transition: border-color var(--transicao);
+  transition: border-color var(--transicao), background var(--transicao);
 }
 
-.catalogo__ordenacao:focus {
+.catalogo__botao-filtros {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.catalogo__ordenacao:focus,
+.catalogo__botao-filtros:hover,
+.catalogo__botao-filtros[aria-expanded='true'] {
   border-color: var(--cor-dourado);
 }
 
+.catalogo__botao-filtros[aria-expanded='true'] {
+  background: var(--cor-creme-escuro);
+}
+
 /* ========================================
-   BOTÃO FILTROS
+   PAINEL DE FILTROS
 ======================================== */
 
-.catalogo__botao-filtros {
+.catalogo__filtros {
   display: none;
+
+  margin-bottom: 24px;
+}
+
+.catalogo__filtros--aberto {
+  display: block;
 }
 
 /* ========================================
@@ -116,9 +167,9 @@
 .catalogo__grid {
   display: grid;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
-  gap: 20px;
+  gap: 18px;
 }
 
 /* ========================================
@@ -126,7 +177,7 @@
 ======================================== */
 
 .catalogo__vazio {
-  min-height: 350px;
+  min-height: 320px;
 
   display: flex;
   align-items: center;
@@ -137,7 +188,7 @@
 
   text-align: center;
 
-  color: var(--cor-cinza);
+  color: var(--cor-marrom-suave);
 }
 
 .catalogo__vazio i {
@@ -151,7 +202,7 @@
 .catalogo__vazio h3 {
   margin-bottom: 6px;
 
-  color: var(--cor-preto);
+  color: var(--cor-marrom);
 
   font-size: 1rem;
 }
@@ -164,229 +215,63 @@
 }
 
 /* ========================================
-   NOTEBOOK
+   RESPONSIVO
 ======================================== */
 
 @media (max-width: 1100px) {
 
-  .catalogo__layout {
-    grid-template-columns: 210px minmax(0, 1fr);
-
-    gap: 24px;
-  }
-
   .catalogo__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
-/* ========================================
-   TABLET
-======================================== */
 
 @media (max-width: 900px) {
 
   .catalogo {
-    padding: 55px 0 65px;
+    padding: 48px 0 60px;
   }
 
-  .catalogo__layout {
-    grid-template-columns: 1fr;
-
-    gap: 24px;
-  }
-
-  .catalogo__cabecalho {
-    align-items: flex-start;
+  .catalogo__barra {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .catalogo__acoes {
-    width: 100%;
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
   }
 
-  .catalogo__ordenacao {
+  .catalogo__ordenacao,
+  .catalogo__botao-filtros {
     width: 100%;
-    min-width: 0;
+
+    justify-content: center;
   }
 
   .catalogo__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
   }
 }
-
-/* ========================================
-   MOBILE
-======================================== */
 
 @media (max-width: 600px) {
 
   .catalogo {
-    padding: 40px 0 50px;
+    padding: 36px 0 48px;
   }
 
-  /*
-    No mobile, o conteúdo vira parte do grid principal
-    para conseguirmos posicionar:
-    título -> ações -> filtros -> produtos
-  */
-  .catalogo__conteudo {
-    display: contents;
+  .catalogo__nome {
+    font-size: 1.7rem;
   }
 
-  .catalogo__layout {
-    display: grid;
-
-    grid-template-columns: 1fr;
-
-    gap: 0;
+  .catalogo__chips {
+    margin-inline: -12px;
+    padding-inline: 12px;
   }
-
-  /* ========================================
-     1 - CABEÇALHO
-  ======================================== */
-
-  .catalogo__cabecalho {
-    order: 1;
-
-    margin-bottom: 14px;
-
-    display: contents;
-  }
-
-  .catalogo__titulo {
-    order: 1;
-
-    margin-bottom: 16px;
-  }
-
-  .catalogo__subtitulo {
-    margin-bottom: 6px;
-
-    font-size: 0.64rem;
-  }
-
-  .catalogo__quantidade {
-    margin-top: 6px;
-
-    font-size: 0.74rem;
-  }
-
-  /* ========================================
-     2 - ORDENAÇÃO + FILTROS
-  ======================================== */
-
-  .catalogo__acoes {
-    order: 2;
-
-    width: 100%;
-
-    display: grid;
-
-    grid-template-columns:
-      minmax(0, 1.15fr)
-      minmax(0, 0.85fr);
-
-    gap: 8px;
-
-    margin-bottom: 14px;
-  }
-
-  .catalogo__ordenacao {
-    width: 100%;
-    min-width: 0;
-    height: 44px;
-
-    padding: 8px 10px;
-
-    border: 1px solid var(--cor-cinza-claro);
-    border-radius: 8px;
-
-    background: #fafafa;
-
-    font-size: 0.72rem;
-  }
-
-  .catalogo__botao-filtros {
-    width: 100%;
-    height: 44px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 7px;
-
-    padding: 0 10px;
-
-    border: 1px solid var(--cor-cinza-claro);
-    border-radius: 8px;
-
-    background: #fafafa;
-    color: var(--cor-preto);
-
-    font-size: 0.72rem;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-      border-color var(--transicao),
-      background var(--transicao),
-      color var(--transicao);
-  }
-
-  .catalogo__botao-filtros:hover {
-    border-color: var(--cor-dourado);
-  }
-
-  .catalogo__botao-filtros[aria-expanded='true'] {
-    border-color: var(--cor-dourado);
-
-    background: var(--cor-off-white);
-  }
-
-  .catalogo__botao-filtros i:first-child {
-    font-size: 0.85rem;
-  }
-
-  .catalogo__botao-filtros i:last-child {
-    margin-left: auto;
-
-    font-size: 0.7rem;
-  }
-
-  /* ========================================
-     3 - FILTROS
-  ======================================== */
-
-  .catalogo__filtros {
-    order: 3;
-
-    display: none;
-
-    margin-bottom: 20px;
-  }
-
-  .catalogo__filtros--aberto {
-    display: block;
-  }
-
-  /* ========================================
-     4 - PRODUTOS
-  ======================================== */
 
   .catalogo__grid {
-    order: 4;
-
-    grid-template-columns: 1fr;
-
-    gap: 16px;
-  }
-
-  .catalogo__vazio {
-    order: 4;
-
-    min-height: 280px;
+    gap: 10px;
   }
 }

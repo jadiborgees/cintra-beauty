@@ -206,6 +206,7 @@
             maxlength="9"
             inputmode="numeric"
             autocomplete="postal-code"
+            aria-label="CEP para calcular o frete"
             placeholder="Digite seu CEP"
             [value]="cep()"
             (input)="cep.set($any($event.target).value)"
@@ -227,6 +228,11 @@
           </p>
 
         }
+
+        <p class="carrinho__aviso">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          Valor aproximado. O frete final é confirmado pelo WhatsApp.
+        </p>
 
 
         <!-- ENDEREÇO -->

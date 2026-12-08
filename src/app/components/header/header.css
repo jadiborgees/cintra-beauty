@@ -79,67 +79,68 @@
 
   z-index: 50;
 
-  width: 290px;
+  width: 400px;
+  height: 42px;
 
   display: flex;
   align-items: center;
+
+  gap: 4px;
+
+  padding: 0 6px 0 16px;
+
+  border: 1px solid #2e2820;
+  border-radius: 8px;
+
+  background: #1c1915;
+
+  transition: border-color var(--transicao), background var(--transicao);
+}
+
+.header__search:hover {
+  border-color: #3d352a;
+}
+
+.header__search:focus-within {
+  border-color: rgba(212, 175, 106, 0.55);
+
+  background: #1f1c17;
 }
 
 .header__search input {
-  width: 100%;
-  height: 42px;
+  flex: 1;
 
-  padding: 0 44px 0 16px;
+  min-width: 0;
+  height: 100%;
 
-  border:
-    1px solid rgba(255, 255, 255, 0.1);
+  padding: 0;
 
-  border-radius: 5px;
+  border: 0;
 
-  background: #171717;
-  color: var(--cor-branco);
+  background: transparent;
+  color: #f4ebdd;
 
-  font-size: 0.76rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
 
   outline: none;
-
-  transition:
-    border-color var(--transicao),
-    background var(--transicao),
-    box-shadow var(--transicao);
 }
 
 .header__search input::placeholder {
-  color:
-    rgba(255, 255, 255, 0.38);
-}
-
-.header__search input:focus {
-  border-color:
-    var(--cor-dourado);
-
-  background: #1b1b1b;
-
-  box-shadow:
-    0 0 0 3px rgba(212, 175, 55, 0.08);
+  color: #9c8f78;
 }
 
 .header__search input::-webkit-search-cancel-button {
   appearance: none;
 }
 
-/* BOTÃO DA LUPA */
+/* LUPA */
 
-.header__search>button {
-  position: absolute;
-
-  top: 50%;
-  right: 4px;
-
-  z-index: 2;
-
-  width: 36px;
+.header__search > button[type='submit'] {
+  width: 34px;
   height: 34px;
+
+  flex-shrink: 0;
 
   display: grid;
   place-items: center;
@@ -147,25 +148,67 @@
   padding: 0;
 
   border: 0;
+  border-radius: 6px;
 
   background: transparent;
+  color: #cfc3ae;
 
-  color:
-    rgba(255, 255, 255, 0.7);
-
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 
   cursor: pointer;
 
-  transform: translateY(-50%);
-
-  transition:
-    color var(--transicao);
+  transition: color var(--transicao), background var(--transicao);
 }
 
-.header__search>button:hover {
-  color:
-    var(--cor-dourado);
+.header__search > button[type='submit']:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4ebdd;
+}
+
+/* DIVISOR + AJUDA (ASSISTENTE) */
+
+.header__search-divisor {
+  width: 1px;
+  height: 22px;
+
+  flex-shrink: 0;
+
+  background: #3a3226;
+}
+
+.header__search-ajuda {
+  height: 32px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 0 10px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #e2c07c;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: background var(--transicao);
+}
+
+.header__search-ajuda i {
+  font-size: 0.95rem;
+}
+
+.header__search-ajuda:hover {
+  background: rgba(226, 192, 124, 0.1);
 }
 
 /* ========================================
@@ -314,8 +357,9 @@
   color:
     rgba(255, 255, 255, 0.88);
 
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
 
   text-decoration: none;
   text-transform: uppercase;
@@ -497,7 +541,7 @@
   }
 
   .header__search {
-    width: 220px;
+    width: 320px;
   }
 
   .header__nav {
@@ -858,4 +902,406 @@
     color:
       var(--cor-dourado);
   }
+}
+
+
+/* ========================================
+   BARRA MOBILE (MENU + BUSCA)
+   Topo no celular em duas linhas:
+   1) logo + favoritos + sacola
+   2) menu + campo de busca
+======================================== */
+
+.header__barra-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+
+  .header__content {
+    position: static;
+
+    min-height: 64px;
+  }
+
+  /* o menu abre logo abaixo das duas linhas */
+  .header__nav {
+    top: 100%;
+  }
+
+  .header__menu-overlay {
+    top: 120px;
+  }
+
+  .header__search--desktop,
+  .header__search-mobile-button,
+  .header__actions .header__menu-button,
+  .header__mobile-search {
+    display: none !important;
+  }
+
+  .header__barra-mobile {
+    display: block;
+
+    padding: 0 0 12px;
+
+    border-bottom: 1px solid rgba(212, 175, 106, 0.18);
+  }
+
+  .header__barra-mobile-conteudo {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+  }
+
+  .header__barra-menu {
+    width: 40px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--cor-dourado-claro);
+
+    font-size: 1.6rem;
+  }
+
+  .header__search--barra {
+    position: relative;
+
+    flex: 1;
+
+    width: auto;
+    max-width: none;
+  }
+
+  .header__search--barra input {
+    width: 100%;
+  }
+
+  .header__search--barra .header__sugestoes {
+    left: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 520px) {
+
+  .header__content {
+    min-height: 62px;
+  }
+}
+
+
+
+/* ========================================
+   BARRA DE CATEGORIAS
+======================================== */
+
+.header__categorias {
+  background: #1a1612;
+
+  border-top: 1px solid rgba(212, 175, 106, 0.14);
+}
+
+.header__categorias-conteudo {
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.header__categorias-lista {
+  flex: 1;
+
+  min-width: 0;
+
+  display: flex;
+
+  gap: 30px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+.header__categorias-lista::-webkit-scrollbar {
+  display: none;
+}
+
+.header__categoria {
+  flex-shrink: 0;
+
+  padding: 10px 0;
+
+  border: 0;
+
+  background: transparent;
+  color: #f4ebdd;
+
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+
+  white-space: nowrap;
+
+  transition: color var(--transicao);
+}
+
+.header__categoria:first-child {
+  margin-left: auto;
+}
+
+.header__categoria:last-child {
+  margin-right: auto;
+}
+
+.header__categoria:hover {
+  color: var(--cor-dourado-claro);
+}
+
+.header__categorias-setas {
+  display: flex;
+
+  gap: 2px;
+
+  flex-shrink: 0;
+}
+
+.header__categorias-setas button {
+  width: 26px;
+  height: 26px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+
+  background: transparent;
+  color: #cfc3ae;
+
+  font-size: 0.85rem;
+}
+
+.header__categorias-setas button:hover {
+  color: var(--cor-dourado-claro);
+}
+
+@media (max-width: 900px) {
+
+  .header__categorias-conteudo {
+    height: 40px;
+  }
+
+  .header__categorias-lista {
+    gap: 22px;
+  }
+
+  .header__categoria {
+    font-size: 0.8rem;
+  }
+
+  .header__categorias-setas {
+    display: none;
+  }
+
+  .header__menu-overlay {
+    top: 160px;
+  }
+}
+
+/* celular pequeno: "Ajuda" vira só o ícone para a busca caber */
+@media (max-width: 420px) {
+
+  .header__search-ajuda span {
+    display: none;
+  }
+
+  .header__search-ajuda {
+    padding: 0 8px;
+  }
+
+  .header__search {
+    padding-left: 14px;
+  }
+}
+
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+.header__acessibilidade {
+  position: relative;
+}
+
+.header__acess-painel {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  right: 0;
+
+  z-index: 60;
+
+  width: 260px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding: 14px;
+
+  border: 1px solid #2e2820;
+  border-radius: 10px;
+
+  background: #17140f;
+  color: #f4ebdd;
+
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.header__acess-titulo {
+  margin-bottom: 4px;
+
+  color: var(--cor-dourado-claro);
+
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.header__acess-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 6px 0;
+
+  font-size: 0.82rem;
+}
+
+.header__acess-texto {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.header__acess-texto b {
+  min-width: 40px;
+
+  text-align: center;
+
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.header__acess-texto button {
+  width: 32px;
+  height: 30px;
+
+  border: 1px solid #3a3226;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #f4ebdd;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.header__acess-opcao {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px;
+
+  border: 1px solid #2e2820;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #f4ebdd;
+
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.header__acess-texto button:hover,
+.header__acess-opcao:hover {
+  border-color: var(--cor-dourado-claro);
+}
+
+.header__acess-opcao i {
+  color: var(--cor-dourado-claro);
+}
+
+.header__acess-opcao--ativa {
+  border-color: var(--cor-dourado-claro);
+
+  background: rgba(226, 192, 124, 0.12);
+}
+
+.header__acess-restaurar {
+  margin-top: 4px;
+
+  border: 0;
+
+  background: transparent;
+  color: #9c8f78;
+
+  font-size: 0.75rem;
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+
+  .header__acess-painel {
+    position: fixed;
+
+    top: 62px;
+    left: 12px;
+    right: 12px;
+
+    width: auto;
+  }
+}
+
+
+.header__acess-idiomas {
+  display: flex;
+
+  gap: 4px;
+}
+
+.header__acess-idiomas button {
+  min-width: 36px;
+  height: 30px;
+
+  border: 1px solid #3a3226;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #f4ebdd;
+
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.header__acess-idiomas button.ativo {
+  border-color: var(--cor-dourado-claro);
+
+  background: var(--cor-dourado-claro);
+  color: #1b140a;
 }

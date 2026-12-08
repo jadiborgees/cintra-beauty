@@ -1,0 +1,126 @@
+<div class="assistente__fundo" (click)="fechar.emit()"></div>
+
+<aside
+  class="assistente"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Assistente de perfumes"
+>
+
+  <!-- TOPO -->
+  <div class="assistente__topo">
+
+    <span class="assistente__avatar" aria-hidden="true">
+      <i class="bi bi-stars"></i>
+    </span>
+
+    <div class="assistente__nome">
+      <strong>Assistente Cintra</strong>
+      <span>Te ajudo a escolher seu perfume</span>
+    </div>
+
+    <button
+      type="button"
+      class="assistente__fechar"
+      aria-label="Fechar assistente"
+      (click)="fechar.emit()"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+  </div>
+
+
+  <!-- CONVERSA -->
+  <div class="assistente__conversa">
+
+    @for (mensagem of mensagens(); track $index) {
+
+      <p
+        class="assistente__balao"
+        [class.assistente__balao--cliente]="mensagem.autor === 'cliente'"
+      >
+        {{ mensagem.texto }}
+      </p>
+
+    }
+
+    @if (sugestoes().length > 0) {
+
+      <div class="assistente__sugestoes">
+
+        @for (produto of sugestoes(); track produto.id) {
+
+          <button
+            type="button"
+            class="assistente__produto"
+            (click)="verProduto(produto)"
+          >
+            <img [src]="produto.imagem" [alt]="produto.nome">
+
+            <span class="assistente__produto-info">
+              <small>{{ produto.marca }}</small>
+              <strong>{{ produto.nome }}</strong>
+              <em>{{ produto.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</em>
+            </span>
+
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- OPÇÕES / AÇÕES -->
+  <div class="assistente__rodape">
+
+    @if (perguntaAtual(); as pergunta) {
+
+      <div class="assistente__opcoes">
+
+        @for (opcao of pergunta.opcoes; track opcao.rotulo) {
+          <button
+            type="button"
+            (click)="responder(opcao)"
+          >
+            {{ opcao.rotulo }}
+          </button>
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="assistente__finais">
+
+        <button
+          type="button"
+          class="assistente__secundario"
+          (click)="recomecar()"
+        >
+          <i class="bi bi-arrow-counterclockwise"></i>
+          Recomeçar
+        </button>
+
+        <a
+          class="assistente__principal"
+          [href]="whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="bi bi-whatsapp"></i>
+          Falar com a consultora
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+
+</aside>

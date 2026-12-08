@@ -24,66 +24,6 @@
     </div>
   </div>
 
-  <!-- GÊNERO -->
-  <div class="filtros__grupo">
-    <h3>Gênero</h3>
-
-    <label class="filtros__opcao">
-      <input
-        type="radio"
-        name="genero"
-        value=""
-        [ngModel]="genero()"
-        (ngModelChange)="genero.set($event); atualizarFiltros()"
-      >
-      Todos
-    </label>
-
-    <label class="filtros__opcao">
-      <input
-        type="radio"
-        name="genero"
-        value="Masculino"
-        [ngModel]="genero()"
-        (ngModelChange)="genero.set($event); atualizarFiltros()"
-      >
-      Masculino
-    </label>
-
-    <label class="filtros__opcao">
-      <input
-        type="radio"
-        name="genero"
-        value="Feminino"
-        [ngModel]="genero()"
-        (ngModelChange)="genero.set($event); atualizarFiltros()"
-      >
-      Feminino
-    </label>
-
-    <label class="filtros__opcao">
-      <input
-        type="radio"
-        name="genero"
-        value="Unissex"
-        [ngModel]="genero()"
-        (ngModelChange)="genero.set($event); atualizarFiltros()"
-      >
-      Unissex
-    </label>
-
-    <label class="filtros__opcao">
-      <input
-        type="radio"
-        name="genero"
-        value="Infantil"
-        [ngModel]="genero()"
-        (ngModelChange)="genero.set($event); atualizarFiltros()"
-      >
-      Infantil
-    </label>
-  </div>
-
   <!-- DESTAQUES -->
   <div class="filtros__grupo">
     <h3>Destaques</h3>
@@ -127,6 +67,7 @@
     <h3>Marca</h3>
 
     <select
+      aria-label="Filtrar por marca"
       [ngModel]="marca()"
       (ngModelChange)="marca.set($event); atualizarFiltros()"
     >

@@ -4,8 +4,12 @@
   display: flex;
   flex-direction: column;
 
-  border: 1px solid var(--cor-cinza-claro);
-  background: var(--cor-branco);
+  overflow: hidden;
+
+  border: 1px solid var(--cor-creme-borda);
+  border-radius: 10px;
+
+  background: #ffffff;
 
   transition:
     transform var(--transicao),
@@ -26,24 +30,24 @@
 .card__imagem-area {
   position: relative;
 
-  min-height: 320px;
+  min-height: 250px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 28px;
+  padding: 22px;
 
   overflow: hidden;
 
-  background: #fafafa;
+  background: var(--cor-creme-escuro);
 
   cursor: pointer;
 }
 
 .card__imagem {
   width: 100%;
-  height: 260px;
+  height: 200px;
 
   object-fit: contain;
 
@@ -64,10 +68,12 @@
 
   z-index: 2;
 
-  padding: 6px 10px;
+  padding: 4px 10px;
 
-  background: var(--cor-preto);
-  color: var(--cor-branco);
+  border-radius: 999px;
+
+  background: var(--cor-marrom);
+  color: #e8cf98;
 
   font-size: 0.6rem;
   font-weight: 700;
@@ -78,8 +84,13 @@
 }
 
 .card__selo--dourado {
-  background: var(--cor-dourado);
-  color: var(--cor-preto);
+  background: var(--cor-dourado-claro);
+  color: var(--cor-marrom);
+}
+
+/* se tiver os dois selos, o segundo desce */
+.card__selo + .card__selo {
+  top: 42px;
 }
 
 /* FAVORITO */
@@ -137,7 +148,7 @@
   display: flex;
   flex-direction: column;
 
-  padding: 18px;
+  padding: 14px 16px 16px;
 }
 
 /* NOME DO PRODUTO */
@@ -161,7 +172,7 @@
 
 .card__marca,
 .card__volume {
-  color: var(--cor-cinza);
+  color: var(--cor-marrom-suave);
 
   font-size: 0.78rem;
 }
@@ -175,11 +186,11 @@
 .card__preco {
   display: block;
 
-  margin-top: 16px;
+  margin-top: 12px;
 
   color: var(--cor-dourado);
 
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--fonte-titulo);
   font-size: 1.25rem;
 }
 
@@ -206,10 +217,11 @@
 
   gap: 8px;
 
-  border: 1px solid var(--cor-preto);
+  border: 1px solid var(--cor-marrom);
+  border-radius: 999px;
 
-  background: var(--cor-preto);
-  color: var(--cor-branco);
+  background: transparent;
+  color: var(--cor-marrom);
 
   font-size: 0.72rem;
   font-weight: 700;
@@ -225,8 +237,78 @@
 }
 
 .card__botao:hover {
-  background: var(--cor-dourado);
-  color: var(--cor-preto);
+  background: var(--cor-marrom);
+  color: var(--cor-creme);
+}
 
-  border-color: var(--cor-dourado);
+/* ========================================
+   CELULAR: 2 POR LINHA
+======================================== */
+
+@media (max-width: 600px) {
+
+  .card:hover {
+    transform: none;
+  }
+
+  .card__imagem-area {
+    min-height: 170px;
+
+    padding: 14px;
+  }
+
+  .card__imagem {
+    height: 140px;
+  }
+
+  .card__selo {
+    top: 8px;
+    left: 8px;
+
+    font-size: 0.52rem;
+  }
+
+  .card__selo + .card__selo {
+    top: 32px;
+  }
+
+  .card__favorito {
+    top: 6px;
+    right: 6px;
+
+    width: 30px;
+    height: 30px;
+
+    font-size: 0.95rem;
+  }
+
+  .card__conteudo {
+    padding: 10px 10px 12px;
+  }
+
+  .card__nome {
+    font-size: 0.85rem;
+  }
+
+  .card__preco {
+    margin-top: 8px;
+
+    font-size: 1.05rem;
+  }
+
+  .card__parcelamento {
+    margin-bottom: 10px;
+
+    font-size: 0.66rem;
+  }
+
+  .card__botao {
+    padding: 9px 8px;
+
+    font-size: 0.64rem;
+  }
+}
+
+.card__preco--consulta {
+  font-size: 1rem;
 }

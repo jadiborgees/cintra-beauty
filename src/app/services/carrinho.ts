@@ -1,9 +1,12 @@
 import {
   computed,
   effect,
+  inject,
   Injectable,
   signal
 } from '@angular/core';
+
+import { ProdutoService } from './produto';
 
 import { Produto } from '../models/produto';
 import { ItemCarrinho } from '../models/item-carrinho';
@@ -15,6 +18,10 @@ import { OpcaoFrete } from './frete';
 export class CarrinhoService {
   private readonly chaveStorage =
     'cintra-beauty-carrinho';
+
+  /* catálogo oficial: o preço SEMPRE vem daqui, nunca do que ficou salvo no navegador */
+  private readonly produtoService =
+    inject(ProdutoService);
 
   private readonly abertoSignal =
     signal(false);
@@ -246,9 +253,29 @@ adicionar(
       const itens =
         JSON.parse(carrinhoSalvo);
 
-      return Array.isArray(itens)
-        ? itens
-        : [];
+      if (!Array.isArray(itens)) {
+        return [];
+      }
+
+      const catalogo =
+        this.produtoService.produtos();
+
+      /* refaz cada item a partir do catálogo: ignora preço/nome editados
+         e descarta produtos que não existem mais */
+      return itens
+        .map((item: ItemCarrinho) => {
+
+          const produto =
+            catalogo.find(p => p.id === item?.produto?.id);
+
+          const quantidade =
+            Math.min(99, Math.max(1, Math.floor(Number(item?.quantidade) || 1)));
+
+          return produto
+            ? { ...item, produto, quantidade }
+            : null;
+        })
+        .filter((item): item is ItemCarrinho => item !== null);
     } catch {
       return [];
     }

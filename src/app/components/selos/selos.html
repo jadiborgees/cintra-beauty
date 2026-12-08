@@ -1,0 +1,16 @@
+<section class="selos" aria-label="Por que comprar com a gente">
+
+  <div class="container selos__grid">
+
+    @for (selo of selos; track selo.texto) {
+
+      <div class="selos__item">
+        <i class="bi" [class]="'bi ' + selo.icone" aria-hidden="true"></i>
+        <span>{{ selo.texto }}</span>
+      </div>
+
+    }
+
+  </div>
+
+</section>
