@@ -245,7 +245,7 @@ export class ProdutoService {
       genero: 'Feminino',
       volume: '100ml',
       preco: 0, // TODO: preço da loja (0 = "Preço sob consulta")
-      imagem: '/sabah-al-ward-celular.jpg',
+      imagem: '/sabah-al-ward.png',
       descricao: 'Saída: tangerina e pimenta rosa. Coração: cacau, flor de laranjeira e jasmim sambac. Fundo: baunilha, fava tonka e patchouli.',
       estoque: 10,
 
