@@ -234,6 +234,27 @@ export class ProdutoService {
 
       novidade: true,
       destaque: true
+    },
+
+    {
+      id: 13,
+      nome: 'Sabah Al Ward',
+      slug: 'sabah-al-ward',
+      marca: 'Al Wataniah',
+      categoria: 'Árabes',
+      genero: 'Feminino',
+      volume: '100ml',
+      preco: 0, // TODO: preço da loja (0 = "Preço sob consulta")
+      imagem: '/sabah-al-ward-celular.jpg',
+      descricao: 'Saída: tangerina e pimenta rosa. Coração: cacau, flor de laranjeira e jasmim sambac. Fundo: baunilha, fava tonka e patchouli.',
+      estoque: 10,
+
+      familiaOlfativa: 'Oriental',
+      intensidade: 'Forte',
+      ocasiao: 'Noite',
+
+      novidade: true,
+      destaque: true
     }
   ]);
 

@@ -45,7 +45,25 @@
             </div>
 
             <div class="ed__foto">
-              <img [src]="banner.imagens[0]" [alt]="ed.nome + ' ' + ed.sobrenome + ', ' + ed.marca">
+              @if (banner.video; as v) {
+                <!-- vídeo sem som, mais lento; quando termina, passa o banner (o navegador só toca sozinho se estiver mudo) -->
+                <video
+                  class="ed__video"
+                  [src]="celular ? v.celular : v.web"
+                  [poster]="celular ? v.capaCelular : v.capaWeb"
+                  [autoplay]="!semMovimento"
+                  [muted]="true"
+                  muted
+                  playsinline
+                  preload="auto"
+                  (loadedmetadata)="ajustarVideo($event)"
+                  (play)="ajustarVideo($event)"
+                  (ended)="videoTerminou()"
+                  [attr.aria-label]="ed.nome + ' ' + ed.sobrenome + ', ' + ed.marca"
+                ></video>
+              } @else {
+                <img [src]="banner.imagens[0]" [alt]="ed.nome + ' ' + ed.sobrenome + ', ' + ed.marca">
+              }
             </div>
 
           </div>

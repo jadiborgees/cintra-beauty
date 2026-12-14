@@ -1247,3 +1247,74 @@
     background: linear-gradient(0deg, #ead6d2 0%, transparent 100%);
   }
 }
+
+
+/* ========================================
+   SABAH AL WARD: vídeo no lugar da foto
+======================================== */
+
+.ed__foto video {
+  position: absolute;
+  inset: 0;
+  left: -2px;
+
+  width: calc(100% + 2px);
+  height: 100%;
+
+  object-fit: cover;
+  object-position: 85% center;
+
+  background: #0a0908;
+}
+
+/* computador: o vídeo some suavemente no preto, sem linha na emenda */
+@media (min-width: 901px) {
+
+  /* o vídeo para antes da borda direita e some no preto dos dois lados:
+     assim o frasco fica mais perto do centro da tela */
+  .banner--sabah .ed__foto video {
+    right: 14%;
+
+    width: calc(86% + 2px);
+
+    object-position: 100% center;
+
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, rgba(0, 0, 0, 0.85) 34%, #000 48%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, rgba(0, 0, 0, 0.85) 34%, #000 48%, #000 84%, transparent 100%);
+  }
+
+  /* o degradê padrão fica desnecessário com a máscara */
+  .banner--sabah .ed__foto::before {
+    display: none;
+  }
+}
+
+.banner--sabah {
+  padding: 0;
+
+  /* mesmo preto do texto e do vídeo: sem degrau na emenda */
+  background: #0a0908;
+}
+
+.banner--sabah .ed__foto {
+  background: #0a0908;
+}
+
+.banner--sabah .ed__nome em {
+  color: #c9867a;
+}
+
+.banner--sabah .ed__fio {
+  background: #c9867a;
+}
+
+.banner--sabah .ed__link {
+  border-color: #c9867a;
+}
+
+@media (max-width: 900px) {
+
+  .ed__foto video {
+    object-position: center;
+  }
+}

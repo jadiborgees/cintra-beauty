@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 
 export interface Banner {
-  tema: 'presenca' | 'khamrah' | 'vanilla' | 'fakhar' | 'promocao' | 'decants' | 'natal' | 'importados' | 'infantil' | 'consultora';
+  tema: 'sabah' | 'presenca' | 'khamrah' | 'vanilla' | 'fakhar' | 'promocao' | 'decants' | 'natal' | 'importados' | 'infantil' | 'consultora';
   chamada: string;
   titulo: string;
   texto: string;
@@ -14,6 +14,8 @@ export interface Banner {
   detalhe?: string;
   selo?: { topo: string; valor: string; base: string };
   editorial?: { marca: string; nome: string; sobrenome: string; notas: string; familia: string };
+  /** vídeo no lugar da foto: um horizontal (computador) e um quadrado (celular) */
+  video?: { web: string; celular: string; capaWeb: string; capaCelular: string };
   botao: string;
   link: string;
   externo?: boolean;
@@ -32,7 +34,36 @@ export class Banners implements OnInit, OnDestroy {
      SLIDES (edite textos e imagens aqui)
   ======================================== */
 
+  /* celular: usa o vídeo quadrado; computador: o horizontal */
+  readonly celular = typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches;
+
+  /* quem pede menos movimento vê só a imagem parada */
+  readonly semMovimento = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   readonly banners: Banner[] = [
+    {
+      tema: 'sabah',
+      editorial: {
+        marca: 'Al Wataniah',
+        nome: 'Sabah',
+        sobrenome: 'Al Ward',
+        notas: 'Tangerina · Cacau · Baunilha',
+        familia: 'Oriental floral — para a noite'
+      },
+      chamada: 'Al Wataniah',
+      titulo: 'Sabah Al Ward',
+      texto: '',
+      botao: 'Descobrir',
+      link: '#catalogo',
+      imagens: ['/sabah-al-ward-web.jpg'],
+      video: {
+        web: '/sabah-al-ward-web.mp4',
+        celular: '/sabah-al-ward-celular.mp4',
+        capaWeb: '/sabah-al-ward-web.jpg',
+        capaCelular: '/sabah-al-ward-celular.jpg'
+      }
+    },
+
     {
       tema: 'presenca',
       editorial: {
@@ -186,7 +217,10 @@ export class Banners implements OnInit, OnDestroy {
   readonly atual =
     signal(0);
 
-  private timer?: ReturnType<typeof setInterval>;
+  private timer?: ReturnType<typeof setTimeout>;
+
+  /* velocidade do vídeo (1 = normal; 0.6 = mais devagar) */
+  private readonly velocidadeVideo = 0.6;
 
   private toqueInicioX = 0;
 
@@ -206,22 +240,64 @@ export class Banners implements OnInit, OnDestroy {
     this.parar();
 
     /* não troca sozinho para quem pediu "reduzir movimento" */
-    if (
-      this.banners.length < 2 ||
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (this.banners.length < 2 || this.semMovimento) {
       return;
     }
 
-    this.timer = setInterval(
-      () => this.proximo(false),
+    /* no banner com vídeo, quem passa para o próximo é o fim do vídeo */
+    if (this.banners[this.atual()].video) {
+      return;
+    }
+
+    this.timer = setTimeout(
+      () => this.proximo(),
       6000
     );
   }
 
   parar(): void {
     if (this.timer) {
-      clearInterval(this.timer);
+      clearTimeout(this.timer);
+    }
+  }
+
+  /* ========================================
+     VÍDEO
+  ======================================== */
+
+  /** deixa o vídeo mais lento assim que ele carrega */
+  ajustarVideo(event: Event): void {
+    const video = event.target as HTMLVideoElement;
+    video.defaultPlaybackRate = this.velocidadeVideo;
+    video.playbackRate = this.velocidadeVideo;
+  }
+
+  /** o vídeo terminou: vai para o próximo banner */
+  videoTerminou(): void {
+    if (!this.semMovimento) {
+      this.proximo();
+    }
+  }
+
+  /** começa o vídeo do zero quando o banner dele aparece e pausa quando sai */
+  private controlarVideo(): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+
+    const video = document.querySelector<HTMLVideoElement>('.ed__video');
+    if (!video) {
+      return;
+    }
+
+    const visivel = !!this.banners[this.atual()].video;
+
+    if (visivel && !this.semMovimento) {
+      video.currentTime = 0;
+      video.playbackRate = this.velocidadeVideo;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
     }
   }
 
@@ -240,6 +316,8 @@ export class Banners implements OnInit, OnDestroy {
       (indice + total) % total
     );
 
+    this.controlarVideo();
+
     this.iniciar();
   }
 
@@ -253,6 +331,8 @@ export class Banners implements OnInit, OnDestroy {
     this.atual.update(
       i => (i + 1) % total
     );
+
+    this.controlarVideo();
 
     if (reiniciar) {
       this.iniciar();
